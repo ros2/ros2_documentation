@@ -123,7 +123,7 @@ Rows in the table marked in blue are the currently supported distributions.
    * - :doc:`Kilted Kaiju <Releases/Release-Kilted-Kaiju>`
      - May 23, 2025
      - |kilted|
-     - December 2026
+     - November 31, 2026
      - `Scott K Logan <https://github.com/cottsay>`_
    * - :doc:`Jazzy Jalisco <Releases/Release-Jazzy-Jalisco>`
      - May 23, 2024
