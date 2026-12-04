@@ -99,7 +99,7 @@ Field types can be:
    * - char
      - uint8_t
      - builtins.int*
-     - char
+     - octet
    * - float32
      - float
      - builtins.float*
