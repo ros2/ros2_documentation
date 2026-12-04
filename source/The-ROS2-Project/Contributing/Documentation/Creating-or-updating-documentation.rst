@@ -244,7 +244,7 @@ To build the site for just the current active branch:
 
 #. In your browser, open ``http://127.0.0.1:8000`` to see the site.
 
-   Search and the related packages lists do not work when you open a built file directly from disk, so serve the output rather than opening ``build/html/index.html``.
+   The search functionality and related packages lists do not work when you open a built file directly from disk, so serve the output rather than opening ``build/html/index.html``.
    To check everything except search and the related packages lists, you can still open the file directly.
 
 To index an existing build again without rebuilding the pages, run the following command:
