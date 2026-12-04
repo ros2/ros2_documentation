@@ -81,9 +81,9 @@ Field types can be:
      - builtins.bytes*
      - octet
    * - char
-     - char
+     - uint8_t
      - builtins.int*
-     - char
+     - octet
    * - float32
      - float
      - builtins.float*
