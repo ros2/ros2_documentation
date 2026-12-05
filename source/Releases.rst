@@ -73,7 +73,6 @@ Rows in the table marked in blue are the currently supported distributions.
    <style>
      /* Targeting the cells and rows for the background and plain text */
     .rst-content table.distros:not(.field-list) tr:nth-child(1) td,
-    .rst-content table.distros tr:nth-child(2),
     .rst-content table.distros:not(.field-list) tr:nth-child(3) td,
     .rst-content table.distros:not(.field-list) tr:nth-child(5) td {
       background-color: #22314E;
@@ -82,9 +81,8 @@ Rows in the table marked in blue are the currently supported distributions.
 
     /* Targeting the links inside those specific rows to force them to be not-blue */
     .rst-content table.distros:not(.field-list) tr:nth-child(1) td a,
-    .rst-content table.distros tr:nth-child(2) a,
     .rst-content table.distros:not(.field-list) tr:nth-child(3) td a,
-    .rst-content table.distros:not(.field-list) tr:nth-child(3) td a {
+    .rst-content table.distros:not(.field-list) tr:nth-child(5) td a {
       color: #B0B0B0 !important;
     }
    </style>
@@ -146,7 +144,7 @@ Rows in the table marked in blue are the currently supported distributions.
    * - :doc:`Kilted Kaiju <Releases/Release-Kilted-Kaiju>`
      - May 23, 2025
      - |kilted|
-     - December 2026
+     - November 31, 2026
      - `Scott K Logan <https://github.com/cottsay>`_
    * - :doc:`Jazzy Jalisco <Releases/Release-Jazzy-Jalisco>`
      - May 23, 2024

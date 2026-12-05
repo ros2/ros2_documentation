@@ -154,7 +154,7 @@ smv_branch_whitelist = r'^(rolling|lyrical|kilted|jazzy|iron|humble|galactic|fox
 smv_released_pattern = r'^refs/(heads|remotes/[^/]+)/(lyrical|kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal).*$'
 smv_remote_whitelist = r'^(origin)$'
 smv_latest_version = 'lyrical'
-smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron']
+smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron', 'kilted']
 
 distro_full_names = {
     'crystal': 'Crystal Clemmys',
@@ -214,7 +214,7 @@ html_static_path = ['source/_static']
 html_sourcelink_suffix = ''
 
 # Relative to html_static_path
-html_css_files = ['custom.css', 'adopters.css']
+html_css_files = ['custom.css', 'adopters.css', 'tables.css']
 html_js_files = [
     ('vendor/pako.min.js', {'defer': ''}),
     ('vendor/js-yaml.min.js', {'defer': ''}),

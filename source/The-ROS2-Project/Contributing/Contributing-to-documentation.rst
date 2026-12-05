@@ -24,7 +24,6 @@ Contributing to documentation
 
 .. toctree::
    :hidden:
-   :maxdepth: 2
 
    Documentation/Creating-or-updating-documentation
    Documentation/Documentation-guidelines
