@@ -24,7 +24,6 @@ Rows in the table marked in blue are the currently supported distributions.
    :hidden:
 
    Releases/Release-Lyrical-Luth
-   Releases/Release-Kilted-Kaiju
    Releases/Release-Jazzy-Jalisco
    Releases/Release-Humble-Hawksbill
    Releases/Release-Rolling-Ridley
@@ -121,7 +120,7 @@ Rows in the table marked in blue are the currently supported distributions.
    * - :doc:`Kilted Kaiju <Releases/Release-Kilted-Kaiju>`
      - May 23, 2025
      - |kilted|
-     - November 31, 2026
+     - November 30, 2026
      - `Scott K Logan <https://github.com/cottsay>`_
    * - :doc:`Jazzy Jalisco <Releases/Release-Jazzy-Jalisco>`
      - May 23, 2024
