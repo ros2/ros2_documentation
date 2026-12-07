@@ -6,10 +6,6 @@ pull_request_rules:
     actions:
       backport:
         branches:
-<<<<<<< HEAD
-=======
-          - lyrical
->>>>>>> cfb1616 (Finish the Kilted Kaiju EOL updates (#7577))
           - jazzy
           - humble
 
@@ -20,25 +16,9 @@ pull_request_rules:
     actions:
       backport:
         branches:
-<<<<<<< HEAD
           - jazzy
           - humble
 
-=======
-          - lyrical
-          - jazzy
-          - humble
-
-  - name: backport to lyrical at reviewers discretion
-    conditions:
-      - base=rolling
-      - "label=backport-lyrical"
-    actions:
-      backport:
-        branches:
-          - lyrical
-
->>>>>>> cfb1616 (Finish the Kilted Kaiju EOL updates (#7577))
   - name: backport to jazzy at reviewers discretion
     conditions:
       - base=rolling
