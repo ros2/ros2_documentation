@@ -140,7 +140,7 @@ The directory name depends on the Python version that created the environment, s
     $ export PYTHONPATH="$PYTHONPATH:$("$VENV/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
 
 Activating the virtual environment before starting the node does not replace this step.
-``colcon build`` writes the shebang of the interpreter that runs it into the package entry points, and an apt-installed ``colcon`` runs on the system interpreter.
+``colcon build`` writes the shebang of the interpreter that runs it into the package entry points, which is the system interpreter when ``colcon`` is installed outside the environment.
 Activation only changes ``PATH``, so those entry points keep using the system interpreter and still need the ``PYTHONPATH`` entry above.
 
 .. note::
