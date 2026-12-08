@@ -127,30 +127,21 @@ Now you can build your workspace and run your python node that depends on packag
 Running nodes with the virtual environment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Sourcing the ROS 2 setup file adds the ROS 2 Python packages to ``PYTHONPATH``,
-but it does not add the packages installed in the virtual environment.
-If a node is started in an environment where the virtual environment is not
-activated, for example from a launch file started in a different terminal,
-add the virtual environment's ``site-packages`` directory to ``PYTHONPATH``:
+Sourcing the ROS 2 setup file puts the ROS 2 Python packages on ``PYTHONPATH``, but it does not include the packages installed in the virtual environment.
+A node that starts without the virtual environment, for example from a launch file started in another terminal, therefore cannot import those packages.
+
+Add the virtual environment's ``site-packages`` directory to ``PYTHONPATH`` so that the interpreter that runs the node can import them.
+The directory name depends on the Python version that created the environment, so ask the environment's interpreter for it instead of hard-coding it:
 
 .. code-block:: console
 
     $ source /opt/ros/{DISTRO}/setup.bash
-    $ export PYTHONPATH="$PYTHONPATH:$HOME/colcon_venv/venv/lib/python3.12/site-packages"
+    $ VENV="$HOME/colcon_venv/venv"
+    $ export PYTHONPATH="$PYTHONPATH:$("$VENV/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
 
-Replace ``python3.12`` with the version of the Python interpreter used to create
-the virtual environment.
-
-Alternatively, activate the virtual environment before starting the node:
-
-.. code-block:: console
-
-    $ source ~/colcon_venv/venv/bin/activate
-    $ source /opt/ros/{DISTRO}/setup.bash
-    $ ros2 run <package_name> <node_name>
-
-Both approaches work with ``ros2 run`` and ``ros2 launch`` because child
-processes inherit the environment.
+Activating the virtual environment before starting the node does not replace this step.
+``colcon build`` writes the shebang of the interpreter that runs it into the package entry points, and an apt-installed ``colcon`` runs on the system interpreter.
+Activation only changes ``PATH``, so those entry points keep using the system interpreter and still need the ``PYTHONPATH`` entry above.
 
 .. note::
 
