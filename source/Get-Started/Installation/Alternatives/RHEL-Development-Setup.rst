@@ -89,7 +89,7 @@ Install development tools
      python3-pytest-runner \
      python3-rosdep \
      python3-setuptools \
-     python3-vcstool \
+     python3-vcs2l \
      wget
 
 Build ROS 2
