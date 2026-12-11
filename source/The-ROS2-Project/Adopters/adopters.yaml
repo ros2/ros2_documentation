@@ -554,3 +554,15 @@ adopters:
     country:
       - FR
     description: "DriX is a family of uncrewed surface vessels (USVs) for hydrographic survey, offshore and defense missions. The onboard vehicle and autonomy software stack is built on ROS 2."
+  - organization: "Karınca Robotics"
+    organization_url: "https://karincarobotics.com"
+    project: "Modular Autonomous Robot Control Framework"
+    domain:
+      - Components
+      - Logistics/Warehouse
+      - Manufacturing
+      - Research
+    date_added: "2026-12-11"
+    country:
+      - TR
+    description: "Multiple jobs, one system. Different robots, each built for its own kind of work, working in harmony on one platform. All sharing the same base software stack and hardware components."
