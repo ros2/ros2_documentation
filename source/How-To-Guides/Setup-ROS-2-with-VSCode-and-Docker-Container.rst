@@ -24,7 +24,7 @@ To install docker and set the correct user rights please use the following comma
 .. code-block:: console
 
     $ sudo apt install docker.io git python3-pip
-    $ pip3 install vcstool
+    $ pip3 install vcs2l
     $ echo export PATH=$HOME/.local/bin:$PATH >> ~/.bashrc
     $ source ~/.bashrc
     $ sudo groupadd docker

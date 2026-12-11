@@ -80,7 +80,7 @@ Since we aren't using the ROS 2 apt repositories, ``colcon`` must be installed v
      wget
 
    # Install colcon from PyPI, rather than apt packages
-   python3 -m pip install -U colcon-common-extensions vcstool
+   python3 -m pip install -U colcon-common-extensions vcs2l
 
 From here, continue with the :doc:`source install guide <../Installation/Alternatives/Ubuntu-Development-Setup>` to build ROS 2.
 

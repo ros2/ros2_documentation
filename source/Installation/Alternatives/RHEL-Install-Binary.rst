@@ -73,7 +73,7 @@ If you are going to build ROS packages or otherwise do development, you can also
      python3-pytest-rerunfailures \
      python3-rosdep \
      python3-setuptools \
-     python3-vcstool \
+     python3-vcs2l \
      wget
 
    ~ install some pip packages needed for testing and
