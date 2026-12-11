@@ -153,6 +153,40 @@ Create a workspace and clone all repos:
    $ cd ~/ros2_{DISTRO}
    $ vcs import --input https://raw.githubusercontent.com/ros2/ros2/{REPOS_FILE_BRANCH}/ros2.repos src
 
+Install dependencies using rosdep
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Initialize ``rosdep`` once per machine:
+
+.. code-block:: console
+
+   $ sudo rosdep init
+   $ rosdep update
+
+If ``sudo`` cannot find ``rosdep``, for example because it is installed in a Homebrew or user ``site-packages`` directory that is not on the ``PATH`` that ``sudo`` uses, pass the absolute path:
+
+.. code-block:: console
+
+   $ sudo "$(command -v rosdep)" init
+   $ rosdep update
+
+Then install the workspace dependencies from the workspace root:
+
+.. code-block:: console
+
+   $ rosdep install --from-paths src --ignore-src -y
+
+.. note::
+
+   Some rosdep keys have no macOS rule, for example ``python3-numpy``.
+   ``rosdep install`` reports ``No definition of [python3-numpy] for OS [osx]`` and stops without installing any dependency.
+   Install the Python package with ``pip`` in the interpreter that runs ROS 2, then pass the key to ``--skip-keys`` and run the command again:
+
+   .. code-block:: console
+
+      $ python3 -m pip install numpy
+      $ rosdep install --from-paths src --ignore-src -y --skip-keys "python3-numpy"
+
 Install additional RMW implementations (optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
