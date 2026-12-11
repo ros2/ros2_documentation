@@ -566,3 +566,17 @@ adopters:
     country:
       - TR
     description: "Multiple jobs, one system. Different robots, each built for its own kind of work, working in harmony on one platform. All sharing the same base software stack and hardware components."
+
+  - organization: "KUKA"
+    organization_url: "https://www.kuka.com/"
+    project: "AMP"
+    project_url: "https://amp.kuka.ai/"
+    domain:
+      - Automotive
+      - Logistics/Warehouse
+      - Manufacturing
+    date_added: "2026-12-11"
+    country:
+      - US
+      - CA
+    description: "AMP is KUKA's Automation Management Platform: fleet orchestration, automation authoring, and operational data for mobile robots, in one place."
