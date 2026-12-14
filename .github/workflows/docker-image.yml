@@ -7,6 +7,9 @@ on:
       - 'docker/**'
       - '.github/workflows/docker-image.yml'
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-24.04

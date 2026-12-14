@@ -10,6 +10,9 @@ on:
       - 'codespell_dictionary.txt'
       - 'codespell_whitelist.txt'
 
+permissions:
+  contents: read
+
 jobs:
   check-dictionaries:
     runs-on: ubuntu-24.04
