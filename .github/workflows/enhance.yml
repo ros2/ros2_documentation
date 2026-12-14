@@ -8,7 +8,7 @@ name: Enhance
 # runs for backport PRs against distro branches, whose Makefile has no
 # ensure-enhancements target.
 on:
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] -- needed to post reviews on fork PRs; PR tree is data only
     types:
       - opened
       - synchronize
@@ -31,7 +31,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           fetch-depth: 0
           # Required for fork PRs under pull_request_target; PR tree is data only.
-          allow-unsafe-pr-checkout: true
+          allow-unsafe-pr-checkout: true # zizmor: ignore[unsafe-checkout] -- scripts run from .trusted-base only
           persist-credentials: false
 
       - name: Checkout trusted base scripts
