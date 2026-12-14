@@ -580,3 +580,16 @@ adopters:
       - US
       - CA
     description: "AMP is KUKA's Automation Management Platform: fleet orchestration, automation authoring, and operational data for mobile robots, in one place."
+
+  - organization: "ACADA Robotics"
+    organization_url: "https://acada.dev"
+    project: "ROSRider Control Card, FXIMU IMU for ROS, ROS2RPI Hat"
+    project_url: "https://docs.acada.dev"
+    domain:
+      - Components
+      - Education
+      - Research
+    date_added: "2026-12-12"
+    country:
+      - TR
+    description: "Accessible firmware and ROS software for affordable hardware—built to lower the barrier to ROS and power undergraduate robotics curricula."
