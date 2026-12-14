@@ -16,3 +16,4 @@ sphinx-tamer
 sphinxcontrib-googleanalytics
 sphinxcontrib-mermaid
 sphinxext-opengraph
+zizmor
