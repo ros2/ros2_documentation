@@ -34,6 +34,7 @@ Testing - tutorial
    Testing/Cpp
    Testing/Python
    Testing/Integration
+   Testing/Isolated-Tests
    Testing/BuildFarmTesting
    Testing/Overriding-QoS-Policies-For-Recording-And-Playback
    Testing/Testing
