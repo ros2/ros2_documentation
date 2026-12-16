@@ -8,7 +8,7 @@ name: Enhance
 # runs for backport PRs against distro branches, whose Makefile has no
 # ensure-enhancements target.
 on:
-  pull_request_target:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] -- needed to post reviews on fork PRs; PR tree is data only
     types:
       - opened
       - synchronize
@@ -25,22 +25,24 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout PR code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           fetch-depth: 0
           # Required for fork PRs under pull_request_target; PR tree is data only.
-          allow-unsafe-pr-checkout: true
+          allow-unsafe-pr-checkout: true # zizmor: ignore[unsafe-checkout] -- scripts run from .trusted-base only
+          persist-credentials: false
 
       - name: Checkout trusted base scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .trusted-base
+          persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
