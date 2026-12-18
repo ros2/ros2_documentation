@@ -79,6 +79,7 @@ To address this, ROS 2 runs a background daemon process that maintains informati
 
 The ROS 2 daemon is automatically started when you first use command-line tools like ``ros2 node list``, ``ros2 topic list``, or other introspection commands.
 If no daemon is running, these tools will instantiate a new daemon process in the background before executing the requested command.
+When ROS 2 security is enabled, these tools do not start or use the daemon, as described in `Using the Daemon with ROS 2 Security`_.
 
 The daemon communicates using the localhost network interface (127.0.0.1) and uses the :doc:`ROS_DOMAIN_ID <../Intermediate/About-Domain-ID>` environment variable as a port number offset.
 This means that if you want to control a specific daemon instance (for example, using ``ros2 daemon stop``), you must ensure that your :doc:`ROS_DOMAIN_ID <../Intermediate/About-Domain-ID>` matches the domain ID used by that daemon.
@@ -102,6 +103,24 @@ Replace ``--ros-domain-id`` and ``--rmw-implementation`` values with those appro
 .. note::
 
    Make sure to stop any existing daemon instance (``ros2 daemon stop``) before starting one in the foreground to avoid port conflicts.
+
+Using the Daemon with ROS 2 Security
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The daemon answers queries from any process on the local host, and it does not authenticate them.
+A daemon started from a shell with ROS 2 security enabled discovers the graph with the security enclave of that shell, and would expose what it discovers to processes that have no security credentials.
+
+For this reason, when ``ROS_SECURITY_ENABLE`` is ``true``, command-line tools neither start a daemon nor use one that is already running, as if ``--no-daemon`` were given.
+Each command discovers the graph with its own security enclave instead.
+This takes longer than a query to the daemon, so use ``--spin-time`` to give the command enough time to discover a secured network:
+
+.. code-block:: console
+
+   $ ros2 node list --spin-time 3
+
+``ros2 daemon start`` still starts the daemon when security is enabled, but prints a warning, because the daemon then exposes the graph it discovers to any local process.
+
+See :doc:`Introducing ROS 2 security <../Launch/Security/Introducing-ros2-security>` for how to use command-line tools in a secured network.
 
 Implementation
 --------------
