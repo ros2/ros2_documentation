@@ -358,14 +358,14 @@ Now you can use ``ros2cli`` to communicate with ROS 2 secured network.
 
 .. code-block:: console
 
-  $ ros2 node list --no-daemon --spin-time 3
+  $ ros2 node list --spin-time 3
   [INFO] [1733862009.410918416] [rcl]: Found security directory: /root/ros2_ws/colcon_ws/demo_keystore/enclaves/talker_listener/talker
   /listener
   /talker
 
 .. code-block:: console
 
-  $ ros2 topic list --no-daemon --spin-time 3
+  $ ros2 topic list --spin-time 3
   [INFO] [1733861998.562163611] [rcl]: Found security directory: /root/ros2_ws/colcon_ws/demo_keystore/enclaves/talker_listener/talker
   /chatter
   /parameter_events
@@ -373,7 +373,10 @@ Now you can use ``ros2cli`` to communicate with ROS 2 secured network.
 
 .. note::
 
-  Avoid using ros2 daemon because it may not have security enclaves, and enough time duration should be given for the discovery in ROS 2 secured network.
+  When ``ROS_SECURITY_ENABLE`` is ``true``, ``ros2`` commands do not start or use the ROS 2 daemon, as if ``--no-daemon`` were given.
+  A daemon would discover the network with the security enclave of the shell that started it, and answer graph queries from any local process, including processes without security credentials.
+  Each command discovers the secured network with its own enclave instead, and authentication takes longer than the default discovery time of 0.5 seconds.
+  Use ``--spin-time`` to give the command enough time to discover the secured network.
 
 
 Take the Quiz!
