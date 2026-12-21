@@ -593,3 +593,14 @@ adopters:
     country:
       - TR
     description: "Accessible firmware and ROS software for affordable hardware—built to lower the barrier to ROS and power undergraduate robotics curricula."
+
+  - organization: "Saha Robotics"
+    organization_url: "https://saharobotik.com/en"
+    project: "Speedy Autonomous Mobile Robots"
+    domain:
+      - Logistics/Warehouse
+      - Service Robot
+    date_added: "2026-12-20"
+    country:
+      - TR
+    description: "Saha Robotics develops the Speedy series of autonomous service and delivery robots deployed across 500+ venues. Powered by ROS 2 for autonomous navigation, docking, IoT integration, and remote fleet operations."
