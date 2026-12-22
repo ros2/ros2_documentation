@@ -32,6 +32,7 @@ Releasing a Package
    Subsequent-Releases
    Release-Team-Repository
    Release-Track
+   Vendoring-a-Dependency
 
 **Releasing a package makes your package available on the public ROS 2 buildfarm.**
 This will:
@@ -46,6 +47,8 @@ This will:
 * :doc:`Index Your Packages <Index-Your-Packages>` - if this is the first release for the package
 * :doc:`First Time Release <First-Time-Release>` - if this is the first release for the package, but it is already indexed
 * :doc:`Subsequent Releases <Subsequent-Releases>` - if you are releasing a new version of a package that has already been released
+
+If your package needs third-party software that is not available as a system package, see :doc:`Vendoring a Third-Party Dependency <Vendoring-a-Dependency>`.
 
 After successfully following the instructions, your package will be released into the ROS ecosystem on the next distro synchronization!
 
