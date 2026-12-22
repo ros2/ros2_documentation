@@ -50,6 +50,11 @@ Enable required repositories
 
 .. include:: ../_Apt-Repositories.rst
 
+.. note::
+
+   The ``software-properties-common`` and ``add-apt-repository universe`` commands above are Ubuntu-only.
+   Skip them on Debian (including Debian Trixie, which no longer ships ``software-properties-common``).
+
 Install development tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
