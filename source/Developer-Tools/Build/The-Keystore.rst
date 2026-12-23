@@ -24,7 +24,7 @@ Understanding the security keystore - tutorial
    :order: area, contentType, experience
    :labels: area=Area, contentType=Content type, experience=Level
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -53,7 +53,7 @@ Use ``openssl smime -verify`` to validate signed policy files.
 Background
 ----------
 
-Before proceeding ensure you have completed the :doc:`../Introspection-and-analysis/Security/Introducing-ros2-security` tutorial.
+Before proceeding ensure you have completed the :doc:`../Launch/Security/Introducing-ros2-security` tutorial.
 
 The ``sros2`` package can be used to create keys, certificates and policies necessary to enable ROS 2 security.
 However, the security configuration is extremely flexible.
@@ -292,3 +292,10 @@ Make a backup copy of ``permissions.p7s`` before beginning.
       $ openssl smime -verify -in permissions.p7s -CAfile permissions_ca.cert.pem
 
 Restore your original, properly signed ``permissions.p7s`` file before proceeding to the next tutorial.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

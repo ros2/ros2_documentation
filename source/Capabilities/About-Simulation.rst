@@ -8,19 +8,22 @@
 Simulation
 ==========
 
+.. short-description::
+   Simulation capabilities allow you to test your robot's software in physically accurate simulated environments.
+   This article summarizes ROS developer tools and guidance available to enable simulation.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
 .. toctree::
-   :maxdepth: 1
    :hidden:
 
    Simulation/URDF/URDF-Main
    Simulation/dummy-robot/dummy-robot-demo
 
-Simulation capabilities allow you to test your robot's software in virtual environments, often with physical accuracy.
-This article summarizes ROS developer tools and guidance available to enable simulation.
-
-**Area: simulation, capabilities | Content-type: about | Experience: beginner, intermediate, expert**
-
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 Summary
@@ -42,13 +45,15 @@ Community-contributed packages
 
 * `O3DE <https://github.com/o3de/o3de>`_: An open-source, cross-platform 3D game engine for creating immersive experiences.
 
-.. Related content (placeholder)
-   -----------------------------
-   * Example
+Related content
+---------------
 
-   * Example
+Related articles:
 
-   FAQs (placeholder)
+.. ros-related-articles::
+
+
+..   FAQs (placeholder)
    ------------------
    * Example
 

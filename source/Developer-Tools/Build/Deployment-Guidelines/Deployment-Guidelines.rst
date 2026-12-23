@@ -27,7 +27,7 @@ Understanding security-enabled deployments - tutorial
 
 **Time:** 20 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -52,9 +52,9 @@ Prerequisites
 * (Recommended) Previous security tutorials completion.
   In particular:
 
-    * :doc:`../../Introspection-and-analysis/Security/Introducing-ros2-security`
+    * :doc:`../../Launch/Security/Introducing-ros2-security`
     * :doc:`../The-Keystore`
-    * :doc:`../../Introspection-and-analysis/Security/Access-Controls`
+    * :doc:`../../Launch/Security/Access-Controls`
 
 General Guidelines
 ------------------
@@ -244,3 +244,10 @@ Note that:
 .. note::
 
   For the sake of simplicity, the same CA is used within this enclave for both identity and permissions.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

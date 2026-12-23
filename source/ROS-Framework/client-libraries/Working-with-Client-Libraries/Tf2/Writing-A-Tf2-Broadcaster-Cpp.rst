@@ -96,7 +96,7 @@ Open the file using your preferred text editor.
     #include "geometry_msgs/msg/transform_stamped.hpp"
     #include "rclcpp/rclcpp.hpp"
     #include "tf2/LinearMath/Quaternion.hpp"
-    #include "tf2_ros/transform_broadcaster.h"
+    #include "tf2_ros/transform_broadcaster.hpp"
     #include "turtlesim_msgs/msg/pose.hpp"
 
     class FramePublisher : public rclcpp::Node
@@ -510,3 +510,10 @@ Summary
 
 In this tutorial you learned how to broadcast the pose of the robot (position and orientation of the turtle) to tf2 and how to use the ``tf2_echo`` tool.
 To actually use the transforms broadcasted to tf2, you should move on to the next tutorial about creating a :doc:`tf2 listener <Writing-A-Tf2-Listener-Cpp>`.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

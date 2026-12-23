@@ -83,7 +83,7 @@ You need the following things installed to build ROS 2:
 
       $ brew install asio assimp bison bullet cmake console_bridge cppcheck \
         cunit eigen freetype graphviz opencv openssl orocos-kdl pcre poco \
-        pyqt@5 python qt@5 sip spdlog tinyxml2
+        pyqt@5 python qt@5 sip spdlog tinyxml2 googletest
 
 #.
    Setup some environment variables:
@@ -115,7 +115,7 @@ You need the following things installed to build ROS 2:
         flake8-import-order flake8-quotes \
         importlib-metadata jsonschema lark==1.1.1 lxml matplotlib mock mypy==0.931 netifaces \
         psutil pydot pygraphviz pyparsing==2.4.7 \
-        pytest-mock rosdep rosdistro setuptools==59.6.0 vcstool
+        pytest-mock rosdep rosdistro setuptools==59.6.0 vcs2l
 
    Please ensure that the ``$PATH`` environment variable contains the install location of the binaries (``$(brew --prefix)/bin``)
 
@@ -171,6 +171,18 @@ Run the ``colcon`` tool to build everything (more on using ``colcon`` in :doc:`t
 
 Note: due to an unresolved issue with SIP, Qt@5, and PyQt5, we need to disable ``python_qt_binding`` to have the build succeed.
 This will be removed when the issue is resolved, see: https://github.com/ros-visualization/python_qt_binding/issues/103
+
+
+.. note::
+
+   If ``colcon`` and the Python packages above were installed into a different Python than the one CMake finds by default (for example with ``pyenv`` or a virtual environment),
+   the build can fail with ``ModuleNotFoundError: No module named 'catkin_pkg'``.
+
+   In that case, tell CMake which interpreter to use:
+
+   .. code-block:: console
+
+      $ colcon build --symlink-install --packages-skip-by-dep python_qt_binding --cmake-args -DPython3_EXECUTABLE=$(which python3)
 
 Setup environment
 -----------------
@@ -228,3 +240,10 @@ Uninstall
    .. code-block:: console
 
       $ rm -rf ~/ros2_{DISTRO}
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

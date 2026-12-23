@@ -27,8 +27,8 @@ Installing on RHEL / Fedora (RPM packages) - how-to
    :local:
 
 RPM packages for ROS 2 {DISTRO_TITLE_FULL} are currently available for RHEL 10 and supported Fedora releases.
-The Rolling Ridley distribution will change target platforms from time to time as new platforms are selected for development.
-The target platforms are defined in `REP 2000 <https://reps.openrobotics.org/rep-2000/>`__.
+The supported Fedora version depends on the ROS distribution and may change over time.
+Before installing, check the target platforms listed on your distribution's page in :doc:`Distributions <../../Releases>`.
 Most people will want to use a stable ROS distribution.
 
 Resources
@@ -37,6 +37,7 @@ Resources
 * Status Page:
 
   * ROS 2 {DISTRO_TITLE} (RHEL 10): `amd64 <http://repo.ros2.org/status_page/ros_{DISTRO}_rhel.html>`__
+  * ROS 2 {DISTRO_TITLE} (Fedora): `amd64 <http://repo.ros2.org/status_page/ros_{DISTRO}_fedora.html>`__
 * `Jenkins Instance <http://build.ros2.org/>`__
 * `Repositories <http://repo.ros2.org>`__
 
@@ -70,7 +71,7 @@ Enable required repositories
     .. code-block:: console
 
        $ sudo dnf install curl
-       $ export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
+       $ export ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
        $ sudo dnf install "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-release-${ROS_APT_SOURCE_VERSION}-1.el.noarch.rpm"
 
   .. group-tab:: Fedora
@@ -80,7 +81,7 @@ Enable required repositories
     .. code-block:: console
 
        $ sudo dnf install curl
-       $ export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
+       $ export ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
        $ sudo dnf install "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-release-${ROS_APT_SOURCE_VERSION}-1.fc.noarch.rpm"
 
 The `ros2-release <https://github.com/ros-infrastructure/ros-apt-source/>`_ package provides keys and repo configuration for the various ROS repositories.
@@ -107,7 +108,7 @@ If you are going to build ROS packages or otherwise do development, you can also
      python3-pytest-rerunfailures \
      python3-rosdep \
      python3-setuptools \
-     python3-vcstool \
+     python3-vcs2l \
      wget
 
 Install ROS 2
@@ -198,3 +199,10 @@ To remove the repository configuration run
 .. code-block:: console
 
    $ sudo dnf remove ros2-release
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

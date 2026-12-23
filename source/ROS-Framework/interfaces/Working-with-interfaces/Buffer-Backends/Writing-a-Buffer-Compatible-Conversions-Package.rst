@@ -26,7 +26,7 @@ backends.
 
 **Time:** 30+ minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -321,7 +321,7 @@ message:
 
     subscription_ = this->create_subscription<tensor_msgs::msg::ExperimentalTensor>(
       "tensor", 10,
-      [](const tensor_msgs::msg::ExperimentalTensor::SharedPtr msg) {
+      [](const tensor_msgs::msg::ExperimentalTensor::ConstSharedPtr msg) {
         mytensor::Tensor input =
           mytensor_conversions::from_input_tensor_msg(*msg, /*clone=*/false);
         run_model(input);
@@ -358,3 +358,10 @@ Where to go next
   publishing and subscribing with buffer-backed tensor messages.
 * :doc:`Writing-a-Buffer-Backend` -- implementer guide for creating a new
   storage backend when an existing backend is not enough.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

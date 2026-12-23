@@ -29,7 +29,7 @@ Creating and using plugins (C++) — tutorial
 **Time:** 20 minutes
 
 .. contents:: Contents
-   :depth: 3
+   :depth: 2
    :local:
 
 Background
@@ -392,3 +392,10 @@ Summary
 
 Congratulations!
 You've just written and used your first plugins.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

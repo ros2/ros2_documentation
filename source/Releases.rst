@@ -48,7 +48,6 @@ Rows in the table marked in blue are the currently supported distributions.
 
    Releases/Release-Process
    Releases/Release-Lyrical-Luth
-   Releases/Release-Kilted-Kaiju
    Releases/Release-Jazzy-Jalisco
    Releases/Release-Humble-Hawksbill
    Releases/Release-Rolling-Ridley
@@ -73,7 +72,6 @@ Rows in the table marked in blue are the currently supported distributions.
    <style>
      /* Targeting the cells and rows for the background and plain text */
     .rst-content table.distros:not(.field-list) tr:nth-child(1) td,
-    .rst-content table.distros tr:nth-child(2),
     .rst-content table.distros:not(.field-list) tr:nth-child(3) td,
     .rst-content table.distros:not(.field-list) tr:nth-child(5) td {
       background-color: #22314E;
@@ -82,9 +80,8 @@ Rows in the table marked in blue are the currently supported distributions.
 
     /* Targeting the links inside those specific rows to force them to be not-blue */
     .rst-content table.distros:not(.field-list) tr:nth-child(1) td a,
-    .rst-content table.distros tr:nth-child(2) a,
     .rst-content table.distros:not(.field-list) tr:nth-child(3) td a,
-    .rst-content table.distros:not(.field-list) tr:nth-child(3) td a {
+    .rst-content table.distros:not(.field-list) tr:nth-child(5) td a {
       color: #B0B0B0 !important;
     }
    </style>
@@ -146,7 +143,7 @@ Rows in the table marked in blue are the currently supported distributions.
    * - :doc:`Kilted Kaiju <Releases/Release-Kilted-Kaiju>`
      - May 23, 2025
      - |kilted|
-     - December 2026
+     - November 30, 2026
      - `Scott K Logan <https://github.com/cottsay>`_
    * - :doc:`Jazzy Jalisco <Releases/Release-Jazzy-Jalisco>`
      - May 23, 2024
@@ -222,23 +219,25 @@ Rows in the table marked in blue are the currently supported distributions.
 Future Distributions
 --------------------
 
-For details on upcoming features see the :doc:`roadmap <../The-ROS2-Project/Roadmap>`.
+For details on upcoming features see the :doc:`roadmap <The-ROS2-Project/Roadmap>`.
 
 There is a new ROS 2 distribution released yearly on May 23rd (`World Turtle Day <https://www.worldturtleday.org/>`_).
 
 .. list-table::
    :class: future-distros
    :header-rows: 1
-   :widths: 35 30 20 15
+   :widths: 35 25 30 20 10
 
    * - Distro
      - Release date
      - Logo
      - EOL date
+     - ROS Boss
    * - :doc:`Makoa Mata-mata <Releases/Release-Makoa-Mata-mata>`
      - May 2027
      - TBD
      - Dec 2028
+     - `Christophe Bédard <https://github.com/christophebedard>`_
 
 .. _rolling_distribution:
 
@@ -257,7 +256,7 @@ As the name implies, Rolling is continuously updated and **can have in-place upd
 We recommend that most people use the most recent stable distribution instead (see :ref:`list_of_distributions`).
 
 Packages released into the Rolling distribution will be automatically released into future stable distributions of ROS 2.
-:doc:`Releasing a ROS 2 package <../Developer-Tools/Build/Releasing/Releasing-a-Package>` into the Rolling distribution follows the same procedures as all other ROS 2 distributions.
+:doc:`Releasing a ROS 2 package <Developer-Tools/Build/Releasing/Releasing-a-Package>` into the Rolling distribution follows the same procedures as all other ROS 2 distributions.
 
 Cross-Distribution Communications
 ---------------------------------

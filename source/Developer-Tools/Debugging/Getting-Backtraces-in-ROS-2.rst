@@ -27,7 +27,7 @@ Getting Backtraces in ROS 2 - how-to
 
 **Time:** 15 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -342,7 +342,7 @@ Alternatively, if your node of interest is being launched in these files directl
 
   In this case you may need to remap or provide parameter files to this node if it was previously provided by the launch file.
   Using ``--ros-args`` you can give it the path to the new parameters file, remaps, or names.
-  See :doc:`this tutorial <../Introspection-and-analysis/Node-arguments>` for the commandline arguments required.
+  See :doc:`this tutorial <../Launch/Node-arguments>` for the commandline arguments required.
 
   We understand this can be a pain, so it might encourage you to rather have each node possible as a separately included launch file to make debugging easier.
   An example set of arguments might be ``--ros-args -r __node:=<node_name> --params-file /absolute/path/to/params.yaml`` (as a template).
@@ -389,3 +389,10 @@ Automatic backtrace on crash
 The `backward-cpp <https://github.com/pal-robotics/backward_ros>`_ library provides beautiful stack traces, and the `backward_ros <https://github.com/pal-robotics/backward_ros>`_ wrapper simplifies its integration.
 
 Just add it as a dependency and ``find_package`` it in your CMakeLists and the backward libraries will be injected in all your executables and libraries.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

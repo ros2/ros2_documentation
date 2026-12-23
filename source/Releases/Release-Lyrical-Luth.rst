@@ -23,10 +23,12 @@ Lyrical Luth (codename 'lyrical'; May, 2026)
    lyrical/release-timeline.rst
    lyrical/supported-platforms.rst
 
-*Lyrical Luth* is the twelfth release of ROS 2.
+.. short-description::
+  *Lyrical Luth* is the twelfth release of ROS 2.
+
 It is a Long Term Support (LTS) release, and it is supported until May 2031.
 
-* `Install Lyrical Luth <../../lyrical/Installation.html>`_
+* `Install Lyrical Luth <../../lyrical/Get-Started/Installation.html>`_
 * :doc:`lyrical/release-timeline`
 * :doc:`lyrical/supported-platforms`
 
@@ -143,7 +145,7 @@ This class uses significantly less CPU compared to the default ``SingleThreadedE
     if __name__ == '__main__':
         asyncio.run(_main())
 
-See :doc:`../../ROS-Framework/nodes/Working-with-nodes/Writing-An-Async-Node-With-Asyncio-Python` and `ros2/rclpy#1620 <https://github.com/ros2/rclpy/pull/1620>`_ for more details.
+See :doc:`../ROS-Framework/nodes/Working-with-nodes/Writing-An-Async-Node-With-Asyncio-Python` and `ros2/rclpy#1620 <https://github.com/ros2/rclpy/pull/1620>`_ for more details.
 
 Publish messages without copying data using ``rosidl::Buffer``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -158,9 +160,9 @@ Note that publishers and subscribers using ``rmw_fastrtps_cpp`` or ``rmw_zenoh_c
 
 Using a custom hardware accelerator or machine learning library?
 You can benefit from this too.
-See :doc:`../../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/Writing-a-Buffer-Backend` to learn how to implement your own ``rosidl::BufferBackend``.
+See :doc:`../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/Writing-a-Buffer-Backend` to learn how to implement your own ``rosidl::BufferBackend``.
 
-See :doc:`../../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/About-Buffer-Backends` and :doc:`../../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/Using-Buffer-Backends` for more details.
+See :doc:`../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/About-Buffer-Backends` and :doc:`../ROS-Framework/interfaces/Working-with-interfaces/Buffer-Backends/Using-Buffer-Backends` for more details.
 
 Annotate types in YAML Parameter Files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -207,7 +209,7 @@ New substitutions in XML and YAML launch files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use XML or YAML launch files?
-:doc:`Substitutions <../../Developer-Tools/Launch/Using-Substitutions>` make your launch files evaluate variables at launch time.
+:doc:`Substitutions <../Developer-Tools/Launch/Using-Substitutions>` make your launch files evaluate variables at launch time.
 Launch frontends (the things that make it possible to use XML and YAML launch files) may now use ``string-join`` and ``path-join`` substitutions.
 
 .. code-block:: xml
@@ -821,7 +823,7 @@ Tracing sessions using LTTng's `snapshot mode <https://lttng.org/docs/v2.13/#doc
 When memory buffers fill up, the oldest data is discarded, maintaining a rolling history whose size can be controlled by configuring sub-buffer size.
 This "flight recorder" mode is useful for capturing trace data only when something interesting occurs, avoiding continuous disk writes and thus lowering the runtime performance impact even more.
 
-`Snapshot mode tracing <https://github.com/ros2/ros2_tracing/tree/lyrical#tracing-in-snapshot-mode>`_ is available in ``ros2_tracing`` through the `ros2 trace command <https://github.com/ros2/ros2_tracing/tree/lyrical#trace-command-1>`_ and the the `Trace launch file action <https://github.com/ros2/ros2_tracing/tree/lyrical#launch-file-trace-action-1>`_.
+`Snapshot mode tracing <https://github.com/ros2/ros2_tracing/tree/lyrical#tracing-in-snapshot-mode>`_ is available in ``ros2_tracing`` through the `ros2 trace command <https://github.com/ros2/ros2_tracing/tree/lyrical#trace-command-1>`_ and the `Trace launch file action <https://github.com/ros2/ros2_tracing/tree/lyrical#launch-file-trace-action-1>`_.
 
 See `ros2/ros2_tracing#195 <https://github.com/ros2/ros2_tracing/pull/195>`_ and `ros2/ros2_tracing#206 <https://github.com/ros2/ros2_tracing/pull/206>`_ for more info.
 

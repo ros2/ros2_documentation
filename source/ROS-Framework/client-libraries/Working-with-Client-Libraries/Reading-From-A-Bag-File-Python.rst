@@ -118,7 +118,7 @@ Inside the ``ros2_ws/src/bag_reader_node_py/bag_reader_node_py`` directory, crea
 
         def timer_callback(self):
             while self.reader.has_next():
-                msg = self.reader.read_next()
+                msg = self.reader.read_next_ext()
                 if msg[0] != 'chatter':
                     continue
                 self.publisher.publish(msg[1])
@@ -177,7 +177,7 @@ The timer callback publishes all messages from the bag file only to the ``chatte
 
    def timer_callback(self):
        while self.reader.has_next():
-           msg = self.reader.read_next()
+           msg = self.reader.read_next_ext()
            if msg[0] != 'chatter':
                continue
            self.publisher.publish(msg[1])
@@ -278,3 +278,10 @@ Summary
 You created a Python node that reads data from a bag.
 You tested reading a bag using the node, and publishing the data by playing back the bag.
 This approach can be used to read and publish the data with additional data from the bag file, for example modifying the original data stored in the bag file.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

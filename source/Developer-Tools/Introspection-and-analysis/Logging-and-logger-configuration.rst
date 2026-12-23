@@ -22,11 +22,11 @@ Logging
    :order: area, contentType, experience
    :labels: area=Area, contentType=Content type, experience=Level
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
-See `the logging page <../../ROS-Framework/nodes/About-Logging/About-Logging>` for details on available functionality.
+See `the logging page <../../../ROS-Framework/nodes/About-Logging/About-Logging>` for details on available functionality.
 
 Using log statements in code
 ----------------------------
@@ -333,7 +333,7 @@ Using the logger config component
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The server that responds to the logger configuration requests has been developed as a component so that it may be added to an existing composition-based system.
-For example, if you are using `a container to run your nodes <../../ROS-Framework/nodes/About-Composition>`, to be able to configure your loggers you only need to request that it additionally load the ``logging_demo::LoggerConfig`` component into the container.
+For example, if you are using `a container to run your nodes <../../../ROS-Framework/nodes/About-Composition>`, to be able to configure your loggers you only need to request that it additionally load the ``logging_demo::LoggerConfig`` component into the container.
 
 As an example, if you want to debug the ``composition::Talker`` demo, you can start the talker as normal with:
 
@@ -540,3 +540,10 @@ You can change the log file name prefix to one of your choice using the ``--log-
    $ ros2 run demo_nodes_cpp talker --ros-args --log-file-name filename
 
 This configures the log file name prefix to ``filename``, instead of the executable file name (which is ``talker`` in this case).
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::
