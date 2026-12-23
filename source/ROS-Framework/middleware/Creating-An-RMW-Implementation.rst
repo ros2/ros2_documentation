@@ -99,6 +99,10 @@ Note that there are different `support tiers, which are defined by REP 2000 <htt
 
     * See the `design document for the underlying email middleware <https://christophebedard.com/rmw_email/design/email/>`_ and the `blog post for some context <https://christophebedard.com/ros-2-over-email/>`_
 
+#. ``rmw_unix_socket_cpp``, a localhost-only implementation over Unix domain sockets and shared memory: `benaliabderrahmane/rmw_unix_socket_cpp <https://github.com/benaliabderrahmane/rmw_unix_socket_cpp>`_
+
+    * See the `design overview in the README <https://github.com/benaliabderrahmane/rmw_unix_socket_cpp#design-at-a-glance>`_
+
 .. _rmw-impl-guide_selection-mechanism:
 
 Build-time and runtime ``rmw`` implementation selection mechanism

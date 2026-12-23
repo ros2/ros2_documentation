@@ -28,7 +28,7 @@ Setting up ROS with VSCode and Docker [community-contributed] - how-to
 Summary
 -------
 
-Install Docker, ``vcstool``, VS Code, and the VS Code Remote Development extension before creating the workspace.
+Install Docker, ``vcs2l``, VS Code, and the VS Code Remote Development extension before creating the workspace.
 
 Configure the workspace with:
 
@@ -59,7 +59,7 @@ To install docker and set the correct user rights please use the following comma
 .. code-block:: console
 
     $ sudo apt install docker.io git python3-pip
-    $ pip3 install vcstool
+    $ pip3 install vcs2l
     $ echo export PATH=$HOME/.local/bin:$PATH >> ~/.bashrc
     $ source ~/.bashrc
     $ sudo groupadd docker

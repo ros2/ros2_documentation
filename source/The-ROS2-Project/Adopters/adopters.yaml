@@ -554,3 +554,53 @@ adopters:
     country:
       - FR
     description: "DriX is a family of uncrewed surface vessels (USVs) for hydrographic survey, offshore and defense missions. The onboard vehicle and autonomy software stack is built on ROS 2."
+  - organization: "Karınca Robotics"
+    organization_url: "https://karincarobotics.com"
+    project: "Modular Autonomous Robot Control Framework"
+    domain:
+      - Components
+      - Logistics/Warehouse
+      - Manufacturing
+      - Research
+    date_added: "2026-12-11"
+    country:
+      - TR
+    description: "Multiple jobs, one system. Different robots, each built for its own kind of work, working in harmony on one platform. All sharing the same base software stack and hardware components."
+
+  - organization: "KUKA"
+    organization_url: "https://www.kuka.com/"
+    project: "AMP"
+    project_url: "https://amp.kuka.ai/"
+    domain:
+      - Automotive
+      - Logistics/Warehouse
+      - Manufacturing
+    date_added: "2026-12-11"
+    country:
+      - US
+      - CA
+    description: "AMP is KUKA's Automation Management Platform: fleet orchestration, automation authoring, and operational data for mobile robots, in one place."
+
+  - organization: "ACADA Robotics"
+    organization_url: "https://acada.dev"
+    project: "ROSRider Control Card, FXIMU IMU for ROS, ROS2RPI Hat"
+    project_url: "https://docs.acada.dev"
+    domain:
+      - Components
+      - Education
+      - Research
+    date_added: "2026-12-12"
+    country:
+      - TR
+    description: "Accessible firmware and ROS software for affordable hardware—built to lower the barrier to ROS and power undergraduate robotics curricula."
+
+  - organization: "Saha Robotics"
+    organization_url: "https://saharobotik.com/en"
+    project: "Speedy Autonomous Mobile Robots"
+    domain:
+      - Logistics/Warehouse
+      - Service Robot
+    date_added: "2026-12-20"
+    country:
+      - TR
+    description: "Saha Robotics develops the Speedy series of autonomous service and delivery robots deployed across 500+ venues. Powered by ROS 2 for autonomous navigation, docking, IoT integration, and remote fleet operations."
