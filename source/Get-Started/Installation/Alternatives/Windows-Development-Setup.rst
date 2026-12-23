@@ -132,6 +132,11 @@ Install dependencies:
 
    $ pixi install
 
+.. note::
+
+   Qt is installed automatically as part of the pixi environment.
+   There is no need to download or install Qt separately.
+
 Build ROS 2
 -----------
 
