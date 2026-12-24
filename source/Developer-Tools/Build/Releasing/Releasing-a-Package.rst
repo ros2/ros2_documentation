@@ -49,6 +49,7 @@ This will:
 * :doc:`Subsequent Releases <Subsequent-Releases>` - if you are releasing a new version of a package that has already been released
 
 If your package needs third-party software that is not available as a system package, see :doc:`Vendoring a Third-Party Dependency <Vendoring-a-Dependency>`.
+This is generally discouraged and should only be a last resort.
 
 After successfully following the instructions, your package will be released into the ROS ecosystem on the next distro synchronization!
 
