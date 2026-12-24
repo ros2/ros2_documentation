@@ -643,3 +643,21 @@ Why must publishers and subscribers use the same message type?
 Why does ``ros2 topic pub`` auto-complete not work on Windows?
    The auto-complete options for publishing (dictionary auto-complete and the raw auto-completed string) rely on shell behaviour that is not supported on Windows.
    On Windows, type message data manually as YAML strings instead of using tab completion for the message field template.
+
+How do I publish a ``byte[]`` field with ``ros2 topic pub``?
+   Use a YAML sequence with one ``!!binary`` tag per byte.
+   For example, to send the bytes ``0x03`` and ``0x04``, encode them separately in Base64 as ``Aw==`` and ``BA==``.
+
+   With ``example_interfaces`` installed, start a subscriber in one terminal:
+
+   .. code-block:: console
+
+      $ ros2 topic echo /bytes example_interfaces/msg/ByteMultiArray --once
+
+   In another Bash terminal, publish the message using single quotes to prevent history expansion of ``!!``:
+
+   .. code-block:: console
+
+      $ ros2 topic pub --once /bytes example_interfaces/msg/ByteMultiArray '{data: [!!binary Aw==, !!binary BA==]}'
+
+   The ``data`` field in the subscriber output contains ``"\x03"`` followed by ``"\x04"``.
