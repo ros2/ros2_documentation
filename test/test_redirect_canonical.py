@@ -44,19 +44,26 @@ def test_multiversion_overrides_baseurl() -> None:
     assert app.config.html_baseurl == 'https://docs.ros.org/en/humble'
 
 
-def test_redirect_canonical_is_absolute(monkeypatch) -> None:
+def test_redirect_canonical_is_absolute() -> None:
     builder = MagicMock(spec=StandaloneHTMLBuilder)
     builder.get_target_uri.side_effect = lambda docname: docname + '.html'
     builder.get_relative_uri.side_effect = (
         lambda from_, to: relative_uri(from_ + '.html', to + '.html'))
+    # Redirections live on the build environment (see #7295), keyed by the
+    # docname that was read, then by the source file declaring them.
+    env = SimpleNamespace(redirections={
+        'How-To-Guides/Ament-CMake-Documentation': {
+            '/src/How-To-Guides/Ament-CMake-Documentation.rst': {
+                'Guides/Ament-CMake-Documentation',
+            },
+        },
+    })
     app = SimpleNamespace(
         builder=builder,
+        env=env,
         srcdir='/src',
         config=SimpleNamespace(html_baseurl='https://docs.ros.org/en/rolling'),
     )
-    monkeypatch.setattr(RedirectFrom, 'redirections', {
-        '/src/How-To-Guides/Ament-CMake-Documentation.rst': {'Guides/Ament-CMake-Documentation'},
-    })
 
     [(redirect_url, context, _)] = list(RedirectFrom.generate(app))
     metatags = context['metatags']
