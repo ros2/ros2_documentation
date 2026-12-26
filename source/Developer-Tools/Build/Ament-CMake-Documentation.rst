@@ -274,7 +274,7 @@ Installing
             target_link_libraries(client PRIVATE my_project::my_library)
 
         The imported target provides the library and its public include directories to ``client``.
-        Use ``ament_export_include_directories`` and ``ament_export_libraries`` only if you also need to support clients that rely on the legacy ``my_project_INCLUDE_DIRS`` and ``my_project_LIBRARIES`` variables.
+        Use ``ament_export_include_directories("include/${PROJECT_NAME}")`` and ``ament_export_libraries(my_library)`` only if you also need to support clients that rely on the legacy ``my_project_INCLUDE_DIRS`` and ``my_project_LIBRARIES`` variables.
 
     .. group-tab:: Executables
 
