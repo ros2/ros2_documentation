@@ -243,8 +243,8 @@ Installing
         Here is what's happening in the snippet above:
 
         - The ``ament_export_targets`` macro exports the targets for CMake.
-          This is necessary to allow your library's clients to use the ``target_link_libraries(client PRIVATE my_library::my_library)`` syntax.
-          If the export set includes a library, add the option ``HAS_LIBRARY_TARGET`` to ``ament_export_targets``, which adds potential libraries to environment variables.
+          By default, the package name followed by ``::`` is the namespace for the exported targets.
+          If the export set includes a library, add ``HAS_LIBRARY_TARGET`` to register an environment hook that helps locate shared libraries at runtime.
 
         - The ``ament_export_dependencies`` exports dependencies to downstream packages.
           This is necessary so that the user of the library does not have to call ``find_package`` for those dependencies, too.
@@ -266,19 +266,15 @@ Installing
 
         - All install paths are relative to ``CMAKE_INSTALL_PREFIX``, which is already set correctly by colcon/ament.
 
-        There are two additional functions which are available, but are superfluous for target based installs:
+        A downstream package can link its ``client`` executable to the ``my_library`` target exported by ``my_project``.
 
         .. code-block:: cmake
 
-            ament_export_include_directories("include/${PROJECT_NAME}")
-            ament_export_libraries(my_library)
+            find_package(my_project REQUIRED)
+            target_link_libraries(client PRIVATE my_project::my_library)
 
-        The first macro marks the directory of the exported include directories.
-        The second macro marks the location of the installed library (this is done by the ``HAS_LIBRARY_TARGET`` argument in the call to ``ament_export_targets``).
-        These should only be used if the downstream projects can't or don't want to use CMake target based dependencies.
-
-        Some of the macros can take different types of arguments for non-target exports, but since the recommended way for modern Make is to use targets, we will not cover them here.
-        Documentation of these options can be found in the source code itself.
+        The imported target provides the library and its public include directories to ``client``.
+        Use ``ament_export_include_directories("include/${PROJECT_NAME}")`` and ``ament_export_libraries(my_library)`` only if you also need to support clients that rely on the legacy ``my_project_INCLUDE_DIRS`` and ``my_project_LIBRARIES`` variables.
 
     .. group-tab:: Executables
 
