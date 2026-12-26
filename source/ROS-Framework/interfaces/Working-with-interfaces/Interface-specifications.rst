@@ -210,7 +210,7 @@ If a container or type is not mentioned then the default mapping is used.
        typecode )
      - typecode based on T:
        f, d, b, B,
-       h, H, l, L,
+       h, H, i, I,
        q, Q
    * - sequence<T, N>
      - Bounded sequence
