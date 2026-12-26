@@ -1,4 +1,13 @@
-.. _latest-release:
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases/Release-Kilted-Kaiju
 
 .. _kilted-release:
 
@@ -10,18 +19,24 @@ Kilted Kaiju (codename 'kilted'; May, 2025)
 
    Kilted-Kaiju-Complete-Changelog
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
-*Kilted Kaiju* is the eleventh release of ROS 2.
+.. short-description::
+  *Kilted Kaiju* is the eleventh release of ROS 2.
+
 What follows is highlights of the important changes and features in Kilted Kaiju since the last release.
 For a list of all of the changes since Jazzy, see the :doc:`long form changelog <Kilted-Kaiju-Complete-Changelog>`
 
 Supported Platforms
 -------------------
 
-Kilted Kaiju is primarily supported on the following platforms:
+Kilted Kaiju supports the following platforms according to `the platform support tiers <../../The-ROS2-Project/Platform-Support-Tiers>`:
 
 Tier 1 platforms:
 
@@ -37,7 +52,130 @@ Tier 3 platforms:
 * macOS: ``amd64``
 * Debian Bookworm: ``amd64``
 
-For more information about RMW implementations, compiler / interpreter versions, and system dependency versions see `REP 2000 <https://www.ros.org/reps/rep-2000.html>`__.
+Targeted platforms:
+
++--------------+-------------------+---------------+-------------------+-----------+-----------------+----------------+
+| Architecture | Ubuntu Noble      | Windows 10    | RHEL 9            | macOS     | Debian Bookworm | OpenEmbedded / |
+|              | (24.04)           | (VS2019)      |                   |           | (12)            | Yocto Project  |
++==============+===================+===============+===================+===========+=================+================+
+| amd64        | Tier 1 [d][a][s]  | Tier 1 [a][s] | Tier 2 [d][a][s]  | Tier 3 [s]| Tier 3 [s]      | Tier 3 [s]     |
++--------------+-------------------+---------------+-------------------+-----------+-----------------+----------------+
+| arm64        | Tier 1 [d][a][s]  |               |                   |           | Tier 3 [s]      | Tier 3 [s]     |
++--------------+-------------------+---------------+-------------------+-----------+-----------------+----------------+
+| arm32        | Tier 3 [s]        |               |                   |           | Tier 3 [s]      | Tier 3 [s]     |
++--------------+-------------------+---------------+-------------------+-----------+-----------------+----------------+
+
+The following indicators show what delivery mechanisms are available for
+each platform.
+
+\" \[d\] \" Distribution-specific (Debian, RPM, etc.) packages will be
+provided for this platform for packages submitted to the rosdistro.
+
+\" \[a\] \" Binary releases are provided as a single archive per
+platform containing all packages in the Jazzy ROS 2 repos file[^14].
+
+\" \[s\] \" Compilation from source.
+
+Middleware Implementation Support:
+
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| Middleware Library        | Middleware Provider     | Support Level | Platforms                  | Architectures                 |
++===========================+=========================+===============+============================+===============================+
+| rmw_fastrtps_cpp*         | eProsima Fast-DDS       | Tier 1        | All Platforms              | All Architectures             |
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| rmw_connextdds            | RTI Connext             | Tier 1        | Ubuntu, Windows, and macOS | All Architectures except arm64|
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| rmw_cyclonedds_cpp        | Eclipse Cyclone DDS     | Tier 1        | All Platforms              | All Architectures             |
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| rmw_zenoh_cpp             | Eclipse Zenoh           | Tier 1        | All Platforms              | All Architectures             |
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| rmw_fastrtps_dynamic_cpp  | eProsima Fast-DDS       | Tier 2        | All Platforms              | All Architectures             |
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+| rmw_gurumdds_cpp          | GurumNetworks GurumDDS  | Tier 3        | Ubuntu and Windows         | All Architectures except arm32|
++---------------------------+-------------------------+---------------+----------------------------+-------------------------------+
+
+\" \* \" means default RMW implementation.
+
+Middleware implementation support is dependent upon the platform support
+tier. For example a Tier 1 middleware implementation on a Tier 2
+platform can only receive Tier 2 support.
+
+Minimum language requirements:
+
+- C++17
+- Python 3.9
+
+Dependency Requirements:
+
++---------------+-------------------------------+-------------------------------------------------------------+
+|               | Required Support              | Recommended Support                                         |
++===============+===============+===============+==========+==========+==================+====================+
+| Package       | Ubuntu Noble  | Windows 10**  | RHEL 9   | macOS**  | Debian Bookworm  | OpenEmbedded**     |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| CMake         | 3.28.3        | 3.28.3        | 3.26.5   | 3.31.1   | 3.25.1           | 3.22.3             |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| EmPY          | 3.3.4         | 3.3.4         | 3.3.4a   | 3.3.4                                            |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| Gazebo        | Ionic*        | N/A           | N/A      | Ionic*   | Ionic*           | N/A                |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| NumPy         | 1.26.4        | 1.26.4        | 1.20.1   | 2.1.3    | 1.24.2           | N/A                |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| Ogre          | 1.12.10                                                                | N/A                |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| OpenCV        | 4.6.0         | 4.9.0         | 4.6.0    | 4.10.0   | 4.6.0            | 4.1.0 / 3.2.0***   |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| OpenSSL       | 3.0.13        | 3.3.2         | 3.2.2    | 1.1.1w   | 3.0.15           | 1.1.1d / 1.1.1b*** |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| Python        | 3.12.3        | 3.12.3        | 3.9.19   | 3.13.0   | 3.11.2           | 3.8.2 / 3.7.5***   |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| Qt            | 5.15.13       | 5.15.8        | 5.15.9   | 5.15.16  | 5.15.8           | 5.14.1 / 5.12.5*** |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+|                               | **Linux only**                                                              |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| PCL           | 1.14.0        | N/A           | 1.12.0   | 1.14.1   | 1.13.0           | 1.10.0             |
++---------------+---------------+---------------+----------+----------+------------------+--------------------+
+| **RMW Middleware**                                                                                          |
++---------------------------------------------------------------------+---------------------------------------+
+| Connext DDS   | 7.3.0.0                                             | N/A                                   |
++---------------+-----------------------------------------------------+---------------------------------------+
+| Cyclone DDS   | 0.10.5                                                                                      |
++---------------+---------------------------------------------------------------------------------------------+
+| Fast-DDS      | 2.14.4                                                                                      |
++---------------+-------------------------------+-------------------------------------------------------------+
+| Gurum DDS     | 4.2.0                         | N/A                                                         |
++---------------+-------------------------------+-------------------------------------------------------------+
+| Zenoh         | 1.0.4                                                                                       |
++---------------+---------------------------------------------------------------------------------------------+
+
+\" \* \" means that this is not the upstream version (available on the
+official Operating System repositories) but a package distributed by
+OSRF or the community (package built and distributed on custom
+repositories).
+
+\" \*\* \" means that the dependency may see multiple version changes,
+because the dependency uses a package manager that continually updates
+the dependency without a stable API.
+
+\" \*\*\* \" webOS OSE provides this different version.
+
+This document only captures the version at the first release of a ROS
+distribution and will not be updated as the dependencies move forward.
+These versions are thus a low watermark.
+
+Package manager use for dependencies:
+
+- Ubuntu, Debian: apt, pip
+- Windows: pixi/conda, pip
+- macOS: Homebrew, pip
+- RHEL: dnf
+- OpenEmbedded: opkg
+
+Build System Support:
+
+- ament_cmake
+- cargo
+- cmake
+- setuptools
 
 Installation
 ------------
@@ -86,7 +224,7 @@ This allows to instrospect an action with the command line.
 Using ``ros2cli`` tools: ``ros2 action echo <action name>``.
 
 See https://github.com/ros2/ros2cli/pull/978 for more information.
-Visit :ref:`ros2 action echo <understanding-actions-ros2-action-echo>` and :doc:`Action Introspection <../Tutorials/Demos/Action-Introspection>` to learn more about this feature.
+Visit :ref:`ros2 action echo <understanding-actions-ros2-action-echo>` and :doc:`Action Introspection <../ROS-Framework/interfaces/actions/Working-with-actions/Action-Introspection>` to learn more about this feature.
 
 ``rclcpp``
 ^^^^^^^^^^
@@ -234,7 +372,7 @@ It is much easier to update dependencies.
 The dependencies are installed in individual workspaces, with no “global” installation.
 
 See https://github.com/ros2/ci/pull/802 and https://github.com/ros2/ros2/pull/1642 for more details.
-Visit :doc:`Windows source install instructions <../Installation/Alternatives/Windows-Development-Setup>` to install it on Windows.
+Visit :doc:`Windows source install instructions <../Get-Started/Installation/Alternatives/Windows-Development-Setup>` to install it on Windows.
 
 Support topic instances in DDS topics
 """""""""""""""""""""""""""""""""""""
@@ -344,7 +482,6 @@ You will know if you need to remove the keyword because CMake will emit an error
 
 For more information, see `ament/ament_cmake#580 <https://github.com/ament/ament_cmake/issues/580>`__.
 
-
 ``launch``
 ^^^^^^^^^^
 
@@ -423,12 +560,12 @@ Release Timeline
         Updated releases of ROS Desktop [2]_ packages available.
 
     Mon. May 19, 2025 - Distro Freeze
-        Freeze all Kilted branches on all `ROS 2 desktop packages <https://www.ros.org/reps/rep-2001.html#kilted-kaiju-may-2025-november-2026>`__ and ``rosdistro``.
+        Freeze all Kilted branches on all `ROS 2 desktop packages <https://reps.openrobotics.org/rep-2001/#kilted-kaiju-may-2025-november-2026>`__ and ``rosdistro``.
         No pull requests for any ``kilted`` branch or targeting ``kilted/distribution.yaml`` in ``rosdistro`` repo will be merged.
 
     Fri. May 23, 2025 - General Availability
         Release announcement.
-        `ROS 2 desktop packages <https://www.ros.org/reps/rep-2001.html#kilted-kaiju-may-2025-november-2026>`__ source freeze is lifted and ``rosdistro`` is reopened for Kilted pull requests.
+        `ROS 2 desktop packages <https://reps.openrobotics.org/rep-2001/#kilted-kaiju-may-2025-november-2026>`__ source freeze is lifted and ``rosdistro`` is reopened for Kilted pull requests.
 
-.. [1] The ``ros_base`` variant is described in `REP 2001 (ros-base) <https://www.ros.org/reps/rep-2001.html#ros-base>`_.
-.. [2] The ``desktop`` variant is described in `REP 2001 (desktop-variants) <https://www.ros.org/reps/rep-2001.html#desktop-variants>`_.
+.. [1] The ``ros_base`` variant is described in `REP 2001 (ros-base) <https://reps.openrobotics.org/rep-2001/#ros-base>`_.
+.. [2] The ``desktop`` variant is described in `REP 2001 (desktop-variants) <https://reps.openrobotics.org/rep-2001/#desktop-variants>`_.

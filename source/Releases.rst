@@ -1,7 +1,30 @@
+.. meta::
+   :contentType: about
+   :experience: beginner, intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases
+
 .. _Releases:
 
 Distributions
 =============
+
+.. short-description::
+   ROS distributions provide stable, versioned sets of packages that help developers choose a supported platform for building and maintaining robotic applications.
+   This article explains what distributions are, lists current and historic releases, and links to release, development, and end-of-life information.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
+   :depth: 2
+   :local:
 
 What is a Distribution?
 -----------------------
@@ -18,42 +41,56 @@ List of Distributions
 ---------------------
 
 Below is a list of current and historic ROS 2 distributions.
-Rows in the table marked in green are the currently supported distributions.
+Rows in the table marked in blue are the currently supported distributions.
 
 .. toctree::
    :hidden:
 
-   Releases/Release-Kilted-Kaiju
+   Releases/Release-Process
+   Releases/Release-Lyrical-Luth
    Releases/Release-Jazzy-Jalisco
    Releases/Release-Humble-Hawksbill
    Releases/Release-Rolling-Ridley
    Releases/Development
    Releases/End-of-Life
-   Releases/Release-Process
 
 .. raw:: html
 
    <!--
-     This CSS overrides the styles of certain rows to mark them green, indicating they are supported releases.
+     This CSS overrides the styles of certain rows to mark them blue, indicating they are supported releases.
      For the odd number rows, a line like the following must be used:
 
-       .rst-content table.docutils:not(.field-list) tr:nth-child(1) td {background-color: #33cc66;}
+       .rst-content table.distros:not(.field-list) tr:nth-child(1) td {...}
 
      For the even number rows, a line like the following must be used:
 
-       .rst-content tr:nth-child(2) {background-color: #33cc66;}
+       .rst-content tr:nth-child(2) {...}
 
      No other combination I've found has worked.  Yes, this is extremely fragile.  No, I don't understand
      why it is like this.
    -->
    <style>
-     .rst-content table.docutils:not(.field-list) tr:nth-child(1) td {background-color: #33cc66;}
-     .rst-content tr:nth-child(2) {background-color: #33cc66;}
-     .rst-content tr:nth-child(4) {background-color: #33cc66;}
+     /* Targeting the cells and rows for the background and plain text */
+    .rst-content table.distros:not(.field-list) tr:nth-child(1) td,
+    .rst-content table.distros:not(.field-list) tr:nth-child(3) td,
+    .rst-content table.distros:not(.field-list) tr:nth-child(5) td {
+      background-color: #22314E;
+      color: white;
+    }
+
+    /* Targeting the links inside those specific rows to force them to be not-blue */
+    .rst-content table.distros:not(.field-list) tr:nth-child(1) td a,
+    .rst-content table.distros:not(.field-list) tr:nth-child(3) td a,
+    .rst-content table.distros:not(.field-list) tr:nth-child(5) td a {
+      color: #B0B0B0 !important;
+    }
    </style>
 
 .. |rolling| image:: Releases/rolling-small.png
    :alt: Rolling logo
+
+.. |lyrical| image:: Releases/lyrical-small.png
+   :alt: Lyrical logo
 
 .. |kilted| image:: Releases/kilted-small.png
    :alt: Kilted logo
@@ -98,10 +135,15 @@ Rows in the table marked in green are the currently supported distributions.
      - Logo
      - EOL date
      - ROS Boss
+   * - :doc:`Lyrical Luth <Releases/Release-Lyrical-Luth>`
+     - May 22, 2026
+     - |lyrical|
+     - May 2031
+     - `Shane Loretz <https://github.com/sloretz>`_
    * - :doc:`Kilted Kaiju <Releases/Release-Kilted-Kaiju>`
      - May 23, 2025
      - |kilted|
-     - December 2026
+     - November 30, 2026
      - `Scott K Logan <https://github.com/cottsay>`_
    * - :doc:`Jazzy Jalisco <Releases/Release-Jazzy-Jalisco>`
      - May 23, 2024
@@ -117,7 +159,7 @@ Rows in the table marked in green are the currently supported distributions.
      - May 23, 2022
      - |humble|
      - May 2027
-     - `Audrow Nash <https://github.com/audrow>`_
+     - `Christophe Bédard <https://github.com/christophebedard>`_ / `Audrow Nash <https://github.com/audrow>`_
    * - :doc:`Galactic Geochelone <Releases/Release-Galactic-Geochelone>`
      - May 23, 2021
      - |galactic|
@@ -184,17 +226,18 @@ There is a new ROS 2 distribution released yearly on May 23rd (`World Turtle Day
 .. list-table::
    :class: future-distros
    :header-rows: 1
-   :widths: 35 30 20 15
+   :widths: 35 25 30 20 10
 
    * - Distro
      - Release date
      - Logo
      - EOL date
-   * - :doc:`Lyrical Luth <Releases/Release-Lyrical-Luth>`
-     - May 2026
+     - ROS Boss
+   * - :doc:`Makoa Mata-mata <Releases/Release-Makoa-Mata-mata>`
+     - May 2027
      - TBD
-     - May 2031
-
+     - Dec 2028
+     - `Christophe Bédard <https://github.com/christophebedard>`_
 
 .. _rolling_distribution:
 
@@ -202,7 +245,7 @@ Rolling Distribution
 --------------------
 
 :doc:`ROS 2 Rolling Ridley <Releases/Release-Rolling-Ridley>` is the rolling development distribution of ROS 2.
-It is described in `REP 2002 <https://www.ros.org/reps/rep-2002.html>`_ and was first introduced in June 2020.
+It is described in `REP 2002 <https://reps.openrobotics.org/rep-2002/>`_ and was first introduced in June 2020.
 
 The Rolling distribution of ROS 2 serves two purposes:
 
@@ -213,7 +256,7 @@ As the name implies, Rolling is continuously updated and **can have in-place upd
 We recommend that most people use the most recent stable distribution instead (see :ref:`list_of_distributions`).
 
 Packages released into the Rolling distribution will be automatically released into future stable distributions of ROS 2.
-:doc:`Releasing a ROS 2 package <../How-To-Guides/Releasing/Releasing-a-Package>` into the Rolling distribution follows the same procedures as all other ROS 2 distributions.
+:doc:`Releasing a ROS 2 package <Developer-Tools/Build/Releasing/Releasing-a-Package>` into the Rolling distribution follows the same procedures as all other ROS 2 distributions.
 
 Cross-Distribution Communications
 ---------------------------------

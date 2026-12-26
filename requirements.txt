@@ -1,9 +1,12 @@
 codespell
 doc8
 docutils
+PyYAML
+matplotlib
 pip
 pytest
 sphinx
+sphinx-autobuild
 sphinx-copybutton
 sphinx-lint
 sphinx-multiversion
@@ -12,3 +15,4 @@ sphinx-tabs
 sphinx-tamer
 sphinxcontrib-googleanalytics
 sphinxcontrib-mermaid
+sphinxext-opengraph

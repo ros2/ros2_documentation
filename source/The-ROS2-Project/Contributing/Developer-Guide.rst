@@ -3,14 +3,40 @@
     Developer-Guide
     Contributing/Developer-Guide
 
-ROS 2 developer guide
-=====================
+.. meta::
+   :contentType: reference
+   :experience: beginner, intermediate, expert
+   :area: contributing, community
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
 
-.. contents:: Table of Contents
+Contributing to code
+====================
+
+.. toctree::
+   :hidden:
+
+   Contributing-to-code/Source-Control-Best-Practices
+   Contributing-to-code/Build-Farms
+   Contributing-to-code/Code-Style-Language-Versions
+   Contributing-to-code/Quality-Guide
+   Contributing-to-code/Windows-Tips-and-Tricks
+
+.. short-description::
+   Consistent development practices help ROS contributors maintain stable, high-quality packages across the ecosystem.
+   This article describes the core development principles, quality expectations, versioning rules, platform support policies, and review practices used when developing ROS.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
 This page defines the practices and policies we employ when developing ROS 2.
+
+.. _general-principles:
 
 General Principles
 ------------------
@@ -30,13 +56,21 @@ Some principles are common to all ROS 2 development:
 Quality Practices
 -----------------
 
-Packages can ascribe to different levels of quality based on the development practices they adhere to, as per the guidelines in `REP 2004: Package Quality Categories <https://www.ros.org/reps/rep-2004.html>`_.
+Packages can ascribe to different levels of quality based on the development practices they adhere to, as per the guidelines in `REP 2004: Package Quality Categories <https://reps.openrobotics.org/rep-2004/>`_.
 The categories are differentiated by their policies on versioning, testing, documentation, and more.
 
 The following sections are the specific development rules we follow to ensure core packages are of the highest quality ('Level 1').
 We recommend all ROS developers strive to adhere to the following policies to ensure quality across the ROS ecosystem.
 
-For more specific code recommendations please see :doc:`the Quality Guide <Quality-Guide>`.
+For more specific code recommendations please see :doc:`the Quality Guide <Contributing-to-code/Quality-Guide>`.
+
+Use of generative AI
+^^^^^^^^^^^^^^^^^^^^
+
+When making contributions of any kind to ROS code or documentation, you must follow the `OSRF Policy <https://osralliance.org/wp-content/uploads/2025/05/OSRF-Policy-on-the-Use-of-Generative-Tools-Generative-AI-in-Contributions.pdf>`__ on the use of generative AI.
+
+This includes tools which automatically create any part of your contribution using models trained on existing human-created content.
+It does not include tools which generate content through standard algorithms, or appropriately licensed content libraries.
 
 .. _semver:
 
@@ -145,15 +179,13 @@ Change control process
 
   * DCO is *not* required for pull requests that only address whitespace removal, typo correction, and other `trivial changes <http://cr.openjdk.java.net/~jrose/draft/trivial-fixes.html>`_.
 
-* Always run CI jobs for all `tier 1 platforms <https://www.ros.org/reps/rep-2000.html#support-tiers>`_ for every pull request and include links to jobs in the pull request.
+* Always run CI jobs for all `tier 1 platforms <https://reps.openrobotics.org/rep-2000/#support-tiers>`_ for every pull request and include links to jobs in the pull request.
   (If you don't have access to the Jenkins jobs someone will trigger the jobs for you.)
 
 * A minimum of 1 approval from a fellow developer who did not author the pull request is required to consider it approved.
   Approval is required before merging.
 
   * Packages may choose to increase this number.
-
-* Any required changes to documentation (API documentation, feature documentation, release notes, etc.) must be proposed before merging related changes.
 
 Guidelines for backporting PRs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -211,7 +243,7 @@ API Documentation for ROS Packages
 API documentation for all released ROS packages can be `found here <https://docs.ros.org/en/{DISTRO}/p/>`__.
 We recommend using `index.ros.org <https://index.ros.org/>`_ to search through available ROS packages to find their documentation.
 
-If you are a ROS package developer looking for guidance on documenting your package please see :doc:`our "how to" guide on package level documentation <../../How-To-Guides/Documenting-a-ROS-2-Package>`.
+If you are a ROS package developer looking for guidance on documenting your package please see :doc:`our "how to" guide on package level documentation <../../Developer-Tools/Package-documentation/Documenting-a-ROS-2-Package>`.
 The documentation for all released ROS 2 packages is automatically hosted on `docs.ros.org <https://docs.ros.org/en/{DISTRO}/p/>`_.
 
 Testing
@@ -251,7 +283,7 @@ We will also require justification for merging a change or making a release that
 Linters and static analysis
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-We will use :doc:`ROS code style <Code-Style-Language-Versions>` and enforce it with linters from `ament_lint_common <https://github.com/ament/ament_lint/tree/{REPOS_FILE_BRANCH}/ament_lint_common/doc/index.rst>`_.
+We will use :doc:`ROS code style <Contributing-to-code/Code-Style-Language-Versions>` and enforce it with linters from `ament_lint_common <https://github.com/ament/ament_lint/tree/{REPOS_FILE_BRANCH}/ament_lint_common/doc/index.rst>`_.
 All linters/static analysis that are part of ``ament_lint_common`` must be used.
 
 The `ament_lint_auto <https://github.com/ament/ament_lint/blob/{REPOS_FILE_BRANCH}/ament_lint_auto/doc/index.rst>`_ documentation provides information on running ``ament_lint_common``.
@@ -261,40 +293,7 @@ General Practices
 
 Some practices are common to all ROS 2 development.
 
-These practices don't affect package quality level as described in `REP 2004 <https://www.ros.org/reps/rep-2004.html>`_, but are still highly recommended for the development process.
-
-Issues
-^^^^^^
-
-When filing an issue please make sure to:
-
-- Include enough information for another person to understand the issue.
-  In ROS 2, the following points are needed for narrowing down the cause of an issue.
-  Testing with as many alternatives in each category as feasible will be especially helpful.
-
-  - **The operating system and version.**
-    Reasoning: ROS 2 supports multiple platforms, and some bugs are specific to particular versions of operating systems/compilers.
-  - **The installation method.**
-    Reasoning: Some issues only manifest if ROS 2 has been installed from binary archives or from debs.
-    This can help us determine if the issue is with the packaging process.
-  - **The specific version of ROS 2.**
-    Reasoning: Some bugs may be present in a particular ROS 2 release and later fixed.
-    It is important to know if your installation includes these fixes.
-  - **The DDS/RMW implementation being used** (see `this page <../../Concepts/Intermediate/About-Different-Middleware-Vendors>` for how to determine which one).
-    Reasoning: Communication issues may be specific to the underlying ROS middleware being used.
-  - **The ROS 2 client library being used.**
-    Reasoning: This helps us narrow down the layer in the stack at which the issue might be.
-
-- Include a list of steps to reproduce the issue.
-- In case of a bug consider to provide a `short, self contained, correct (compilable), example <http://sscce.org/>`__.
-  Issues are much more likely to be resolved if others can reproduce them easily.
-
-- Mention troubleshooting steps that have been tried already, including:
-
-  - Upgrading to the latest version of the code, which may include bug fixes that have not been released yet.
-    See `this section <building-from-source>` and follow the instructions to get the "rolling" branches.
-  - Trying with a different RMW implementation.
-    See `this page <../../How-To-Guides/Working-with-multiple-RMW-implementations>` for how to do that.
+These practices don't affect package quality level as described in `REP 2004 <https://reps.openrobotics.org/rep-2004/>`_, but are still highly recommended for the development process.
 
 Branches
 ^^^^^^^^
@@ -324,43 +323,7 @@ For example: Development commits targeting ``foxy`` are made to the ``foxy`` bra
 
 ``main`` typically targets :doc:`Rolling <../../Releases/Release-Rolling-Ridley>` (and so, the next unreleased ROS distribution), though the maintainers may decide to develop and release from a ``rolling`` branch instead.
 
-Pull requests
-^^^^^^^^^^^^^
-
-* A pull request should only focus on one change.
-  Separate changes should go into separate pull requests.
-  See `GitHub's guide to writing the perfect pull request <https://github.com/blog/1943-how-to-write-the-perfect-pull-request>`__.
-
-* A patch should be minimal in size and avoid any kind of unnecessary changes.
-
-* A pull request must contain minimum number of meaningful commits.
-
-  * You can create new commits while the pull request is under review.
-
-* Before merging a pull request all changes should be squashed into a small number of semantic commits to keep the history clear.
-
-  * But avoid squashing commits while a pull request is under review.
-    Your reviewers might not notice that you made the change, thereby introducing potential for confusion.
-    Plus, you're going to squash before merging anyway; there's no benefit to doing it early.
-
-* Any developer is welcome to review and approve a pull request (see `General Principles`_).
-
-* When you are working on a change that is not ready for review or to be merged, use a draft pull request.
-  When that change is ready for review, move the pull request out of the draft state.
-  Note that if you want early feedback from specific people on a draft pull request, you can @ mention them in the pull request's description or in a comment on the pull request.
-
-* If your pull request depends on other pull requests, link to each depended on pull request by adding ``- Depends on <link>`` at the top of your pull request's description.
-  Doing so helps reviewers understand the context of the pull request.
-
-* When you start reviewing a pull request, comment on the pull request so that other developers know that you're reviewing it.
-
-* Pull-request review is not read-only, with the reviewer making comments and then waiting for the author to address them.
-  As a reviewer, feel free to make minor improvements (typos, style issues, etc.) in-place.
-  As the opener of a pull-request, if you are working in a fork, checking the box to `allow edits from upstream contributors <https://github.com/blog/2247-improving-collaboration-with-forks>`__ will assist with the aforementioned.
-  As a reviewer, also feel free to make more substantial improvements, but consider putting them in a separate branch (either mention the new branch in a comment, or open another pull request from the new branch to the original branch).
-
-* Only maintainers and committers can merge approved pull requests into the mainline.
-  See the :doc:`current ROS PMC constituents and committers <../Governance>` for the list of people with merge permissions.
+.. _DeveloperGuidePullRequests:
 
 Library versioning
 ^^^^^^^^^^^^^^^^^^
@@ -393,7 +356,7 @@ For example, a new function ``rmw_foo()`` introduced to the RMW API must be impl
 * `rmw_fastrtps <https://github.com/ros2/rmw_fastrtps>`__
 
 Updates for non-Tier 1 middleware libraries should also be considered if feasible (e.g. depending on the size of the change).
-See `REP-2000 <https://www.ros.org/reps/rep-2000.html>`__ for the list of middleware libraries and their tiers.
+See `REP-2000 <https://reps.openrobotics.org/rep-2000/>`__ for the list of middleware libraries and their tiers.
 
 Tracking tasks
 ^^^^^^^^^^^^^^
@@ -426,7 +389,7 @@ Package Naming Conventions
 Names play an important role in ROS and following naming conventions simplifies the process of learning and understanding large systems.
 
 The ROS packages occupy a flat namespace, so naming should be done carefully and consistently.
-There is a standard for package naming in `REP-144 <https://www.ros.org/reps/rep-0144.html>`__
+There is a standard for package naming in `REP-144 <https://reps.openrobotics.org/rep-0144/>`__
 
 * Package names should follow common C variable naming conventions: lower case, start with a letter, use underscore separators, e.g. laser_viewer
 
@@ -454,10 +417,10 @@ There is a standard for package naming in `REP-144 <https://www.ros.org/reps/rep
 Units of Measure and Coordinate System Conventions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Standard units and coordinate conventions for use in ROS have been formalized in `REP-103 <https://www.ros.org/reps/rep-0103.html>`__.
+Standard units and coordinate conventions for use in ROS have been formalized in `REP-0103 <https://reps.openrobotics.org/rep-0103/>`__.
 All messages should follow these guidelines unless there's a very strong reason which is very clearly documented to avoid confusion.
 
-Representation of special conditions within distance measurements like "too close" or "too far" in ROS have been formalized in `REP-0117 <https://www.ros.org/reps/rep-0117.html>`__.
+Representation of special conditions within distance measurements like "too close" or "too far" in ROS have been formalized in `REP-0117 <https://reps.openrobotics.org/rep-0117/>`__.
 
 Programming conventions
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -499,7 +462,7 @@ Package layout
 * ``msg``: contains all ROS Message definitions
 * ``srv``: contains all ROS Service definitions
 * ``action``: contains all ROS Action definitions
-* ``package.xml``: as defined by `REP-0140 <https://www.ros.org/reps/rep-0140.html>`_ (may be updated for prototyping)
+* ``package.xml``: as defined by `REP-0140 <https://reps.openrobotics.org/rep-0140/>`_ (may be updated for prototyping)
 * ``CMakeLists.txt``: only ROS packages which use CMake
 * ``setup.py``: only ROS packages which use Python code only
 * ``README``: can be rendered on GitHub as a landing page for the project
@@ -513,7 +476,7 @@ Package layout
   * This might include license implication, e.g. when using the Apache 2 License.
 
 * ``LICENSE``: a copy of the license or licenses for this package
-* ``CHANGELOG.rst``: `REP-0132 <https://www.ros.org/reps/rep-0132.html>`_ compliant changelog
+* ``CHANGELOG.rst``: `REP-0132 <https://reps.openrobotics.org/rep-0132/>`_ compliant changelog
 
 Repository layout
 ~~~~~~~~~~~~~~~~~
@@ -569,7 +532,7 @@ The usual workflow is:
 
 * Write tests
 * Enable and run linters
-* Run tests locally using ``colcon test`` (see the :doc:`colcon tutorial <../../Tutorials/Beginner-Client-Libraries/Colcon-Tutorial>`)
+* Run tests locally using ``colcon test`` (see the :doc:`colcon tutorial <../../ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial>`)
 * Once everything builds locally without warnings and all tests are passing, run CI on your feature branch:
 
   * Go to ci.ros2.org
@@ -676,7 +639,7 @@ Design document review
 
 Once the design is ready for review, a pull request should be opened and appropriate reviewers should be assigned.
 It is recommended to include project owner(s) -
-maintainers of all impacted packages (as defined by ``package.xml`` maintainer field, see `REP-140 <https://www.ros.org/reps/rep-0140.html#maintainer-multiple-but-at-least-one>`__) - as reviewers.
+maintainers of all impacted packages (as defined by ``package.xml`` maintainer field, see `REP-140 <https://reps.openrobotics.org/rep-0140/#required-tags>`__) - as reviewers.
 
 * If the design doc is complex or reviewers have conflicting schedules, an optional design review meeting can be set up.
   In this case,
@@ -715,7 +678,7 @@ maintainers of all impacted packages (as defined by ``package.xml`` maintainer f
 Implementation
 ~~~~~~~~~~~~~~
 
-Before starting, go through the `Pull requests`_ section for best practices.
+Before starting, look at :doc:`Making a PR <Making-a-PR>` for best practices in pull requests.
 
 * For each repo to be modified:
 
@@ -731,24 +694,6 @@ Before starting, go through the `Pull requests`_ section for best practices.
     * Either the pull request description or the commit message must contain a reference to the related ros2 issue, so it gets automatically closed when the pull request is merged.
       See this `doc <https://help.github.com/articles/closing-issues-using-keywords/>`__ for more details.
     * Push the new commits.
-
-Code review
-~~~~~~~~~~~
-
-Once the change is ready for code review:
-
-* Open a pull request for each modified repository.
-
-  * Remember to follow `Pull requests`_ best practices.
-  * `GitHub <https://hub.github.com/>`__ can be used to create pull requests from the command-line.
-  * If the task is planned to be released with a specific version of ROS, this information should be included in each pull request.
-
-* Package owners who reviewed the design document should be mentioned in the pull request.
-* Code review SLO: although reviewing pull requests is best-effort,
-  it is helpful to have reviewers comment on pull requests within a week and
-  code authors to reply back to comments within a week, so there is no loss of context.
-* Iterate on feedback as usual, amend and update the development branch as needed.
-* Once the PR is approved, package maintainers will merge the changes in.
 
 
 Build Farm Introduction
@@ -811,7 +756,7 @@ There are several categories of jobs on the buildfarm:
 Two additional build farms support the ROS / ROS 2 ecosystem by providing building of source and
 binary packages, continuous integration, testing, and analysis.
 
-For details, frequently asked questions, and troubleshooting see :doc:`build farms <Build-Farms>`.
+For details, frequently asked questions, and troubleshooting see :doc:`build farms <Contributing-to-code/Build-Farms>`.
 
 Note on Coverage runs
 ^^^^^^^^^^^^^^^^^^^^^
@@ -920,3 +865,10 @@ Generate html for easy visualization and annotation of covered lines.
 
     $ mkdir -p coverage
     $ genhtml ~/ros2_coverage.info --output-directory coverage
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

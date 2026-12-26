@@ -2,12 +2,27 @@
 
   Roadmap
 
+.. meta::
+   :contentType: about
+   :experience: beginner, intermediate, expert
+   :area: community
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. _Roadmap:
 
 Roadmap
 =======
 
-.. contents:: Table of Contents
+.. short-description::
+   ROS development roadmaps help users and contributors understand which features and improvements are planned for upcoming distributions.
+   This article describes current roadmap items, planned releases, and contribution resources so you can track future work or get involved in ROS development.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -46,5 +61,12 @@ Here are a few resources to get you going.
 2. Check out the list of :doc:`Feature Ideas <Feature-Ideas>` for inspiration.
 3. For more information on the design of ROS 2 please see `design.ros2.org <https://design.ros2.org>`__.
 4. The core code for ROS 2 is in the `ros2 GitHub organization <https://github.com/ros2>`__.
-5. The Discourse forum/mailing list for discussing ROS 2 design is `ng-ros <https://discourse.ros.org/c/ng-ros>`__.
+5. The forum discussing ROS 2 design is `Open Robotics Discourse's ROS category <https://discourse.openrobotics.org/c/ros/111>`__.
 6. Questions should be asked on `Robotics Stack Exchange <https://robotics.stackexchange.com/>`__\ , make sure to include at least the ``ros2`` tag and the rosdistro version you are running, e.g. ``{DISTRO}``.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

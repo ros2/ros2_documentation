@@ -1,11 +1,27 @@
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases/Release-Rolling-Ridley
+
 Rolling Ridley (``rolling``)
 ============================
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
-*Rolling Ridley* is a rolling development release of ROS 2.
+.. short-description::
+  *Rolling Ridley* is a rolling development release of ROS 2.
 
 .. warning::
 
@@ -13,28 +29,32 @@ Rolling Ridley (``rolling``)
   It is used for ROS 2 development and by maintainers who want their packages released and ready for the next stable distribution.
   We recommend that most users of ROS 2 use the latest `stable distribution <latest-release>`.
 
-For more information see `REP-2002 <https://www.ros.org/reps/rep-2002.html>`_
+For more information see `REP-2002 <https://reps.openrobotics.org/rep-2002/>`_
+
+.. _CurrentSupportedPlatforms:
 
 Currently Supported Platforms
 -----------------------------
 
-Rolling Ridley is currently supported on the following platforms:
+Rolling Ridley supports the following platforms according to `the platform support tiers <../../The-ROS2-Project/Platform-Support-Tiers>`:
 
 Tier 1 platforms:
 
-* Ubuntu 24.04 (Noble): ``amd64`` and ``arm64``
-* Windows 10 (Visual Studio 2019)
+* Red Hat Enterprise Linux 10: ``amd64``
+* Ubuntu 26.04 (Resolute): ``amd64`` and ``arm64``
+* Windows 11 (Visual Studio 2022): ``amd64``
 
 Tier 3 platforms:
 
-* Debian Buster (10): ``amd64``, ``arm64`` and ``arm32``
-* Mac macOS 10.14 (Mojave)
-* OpenEmbedded Thud (2.6) / webOS OSE: ``arm32`` and ``x86``
+* Debian Trixie (13): ``amd64``
+* Fedora Linux 44: ``amd64``
+* macOS: ``amd64``
+* OpenEmbedded / Yocto Project: ``amd64``, ``arm64`` and ``arm32``
 
 Installation
 ------------
 
-`Install Rolling Ridley <../../Installation>`
+`Install Rolling Ridley <../Get-Started/Installation>`
 
 New features and changes in this release
 ----------------------------------------

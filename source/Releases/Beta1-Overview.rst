@@ -1,11 +1,23 @@
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. redirect-from::
 
   Beta1-Overview
+  Get-Started/Releases/Beta1-Overview
 
 Beta 1 (``Asphalt``)
 ====================
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -24,14 +36,13 @@ Improvements since Alpha 8 release
 * A standard lifecycle for managed nodes.
 * Improved support for Quality of Service tuning and tests.
 * `New and updated design documents <https://design.ros2.org/>`__
-* More `tutorials <../../Tutorials>` and `examples <https://github.com/ros2/examples>`__
+* More tutorials and `examples <https://github.com/ros2/examples>`__
 * Bridging services to / from ROS 1 (in addition to topics)
 
 Selected features from previous Alpha releases
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-For the complete list, see `earlier release notes <../index>`.
-
+For the complete list, see `earlier release notes </Releases>`.
 
 * C++ and Python implementations of ROS 2 client libraries including APIs for:
 

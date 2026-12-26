@@ -1,7 +1,22 @@
-The ROS 2 Project
-=================
+.. meta::
+  :contentType: about
+  :experience: beginner, intermediate, expert
+  :area: community
+  :distribution: {DISTRO}
+  :product: {PRODUCT}
 
-Check out the resources below to learn more about the advancement of the ROS 2 project.
+Community
+=========
+
+.. short-description::
+   Learn how the ROS 2 project is run and how you can take part.
+   These articles cover contributing, features and roadmap, governance, platform support and release policies, events, marketing, metrics, and adopters.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+In this section:
 
 .. toctree::
    :maxdepth: 1
@@ -12,5 +27,9 @@ Check out the resources below to learn more about the advancement of the ROS 2 p
    The-ROS2-Project/Roadmap
    The-ROS2-Project/ROSCon-Content
    The-ROS2-Project/Governance
+   The-ROS2-Project/Platform-EOL-Policy
+   The-ROS2-Project/Platform-Support-Tiers
+   The-ROS2-Project/Release-Schedule
    The-ROS2-Project/Marketing
    The-ROS2-Project/Metrics
+   The-ROS2-Project/Adopters

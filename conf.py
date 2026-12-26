@@ -70,7 +70,9 @@ language = 'en'
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This patterns also effect to html_static_path and html_extra_path
-exclude_patterns = ['**/_*.rst']
+# source/_internal holds reusable snippets that are pulled into pages with the
+# ".. include::" directive; they are never rendered as standalone pages.
+exclude_patterns = ['**/_*.rst', '_internal/**']
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = 'sphinx'
@@ -86,20 +88,28 @@ extensions = [
     'sphinx_tabs.tabs',
     'sphinx_rtd_theme',
     'sphinx_sitemap_ros',
+    'sphinx_adopters',
     'sphinxcontrib.googleanalytics',
     'sphinxcontrib.mermaid',
+    'sphinxext.opengraph',
+    'short_description',
+    'pagefind_config',
+    'pagefind_meta',
+    'showmeta',
+    'ros_related_articles',
 ]
+
+
+# Pagefind search: CLI options and the facet list live in pagefind.yml.
+# Loading it into a config value makes Sphinx rebuild pages when it changes.
+from pagefind_config import load_pagefind_yml  # noqa: E402
+
+pagefind_search = load_pagefind_yml(os.path.abspath('.'))
 
 # Intersphinx mapping
 
 intersphinx_mapping = {
-    'catkin_pkg':    ('http://docs.ros.org/en/independent/api/catkin_pkg/html', None),
-    'jenkins_tools': ('http://docs.ros.org/en/independent/api/jenkins_tools/html', None),
-    'rosdep':        ('http://docs.ros.org/en/independent/api/rosdep/html', None),
-    'rosdistro':     ('http://docs.ros.org/en/independent/api/rosdistro/html', None),
-    'rosinstall':    ('http://docs.ros.org/en/independent/api/rosinstall/html', None),
-    'rospkg':        ('http://docs.ros.org/en/independent/api/rospkg/html', None),
-    'vcstools':      ('http://docs.ros.org/en/independent/api/vcstools/html', None)
+    'python':        ('https://docs.python.org/3', None),
 }
 
 # sphinx-copybutton config
@@ -138,13 +148,13 @@ templates_path = [
 
 # smv_tag_whitelist = None
 
-smv_branch_whitelist = r'^(rolling|kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal)$'
+smv_branch_whitelist = r'^(rolling|lyrical|kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal)$'
 
 
-smv_released_pattern = r'^refs/(heads|remotes/[^/]+)/(kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal).*$'
+smv_released_pattern = r'^refs/(heads|remotes/[^/]+)/(lyrical|kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal).*$'
 smv_remote_whitelist = r'^(origin)$'
-smv_latest_version = 'kilted'
-smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron']
+smv_latest_version = 'lyrical'
+smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron', 'kilted']
 
 distro_full_names = {
     'crystal': 'Crystal Clemmys',
@@ -156,7 +166,30 @@ distro_full_names = {
     'iron': 'Iron Irwini',
     'jazzy': 'Jazzy Jalisco',
     'kilted': 'Kilted Kaiju',
+    'lyrical': 'Lyrical Luth',
     'rolling': 'Rolling Ridley',
+}
+
+# Tier 1 Ubuntu platform for binary deb installs (see the release page for each distro)
+distro_ubuntu_deb_platform = {
+    'crystal': 'Ubuntu Bionic (18.04)',
+    'dashing': 'Ubuntu Bionic (18.04)',
+    'eloquent': 'Ubuntu Bionic (18.04)',
+    'foxy': 'Ubuntu Focal (20.04)',
+    'galactic': 'Ubuntu Focal (20.04)',
+    'humble': 'Ubuntu Jammy (22.04)',
+    'iron': 'Ubuntu Jammy (22.04)',
+    'jazzy': 'Ubuntu Noble (24.04)',
+    'kilted': 'Ubuntu Noble (24.04)',
+    'lyrical': 'Ubuntu Resolute Raccoon (26.04)',
+    'rolling': 'Ubuntu Resolute Raccoon (26.04)',
+}
+
+# ARM64 Ubuntu status page suffix on repo.ros2.org (ros_{distro}_{suffix}.html)
+distro_arm_status_suffix = {
+    'humble': 'ujv8',
+    'iron': 'ujv8',
+    'lyrical': 'armv8',
 }
 
 # These default values will be overridden when building multiversion
@@ -164,7 +197,10 @@ macros = {
     'DISTRO': 'rolling',
     'DISTRO_TITLE': 'Rolling',
     'DISTRO_TITLE_FULL': 'Rolling Ridley',
+    'DISTRO_UBUNTU_DEB_PLATFORM': distro_ubuntu_deb_platform['rolling'],
+    'DISTRO_ARM_STATUS_SUFFIX': distro_arm_status_suffix.get('rolling', 'unv8'),
     'REPOS_FILE_BRANCH': 'rolling',
+    'PRODUCT': 'ROS 2',
 }
 
 html_favicon = 'favicon.ico'
@@ -178,7 +214,55 @@ html_static_path = ['source/_static']
 html_sourcelink_suffix = ''
 
 # Relative to html_static_path
-html_css_files = ['custom.css']
+html_css_files = ['custom.css', 'adopters.css', 'tables.css']
+html_js_files = [
+    ('vendor/pako.min.js', {'defer': ''}),
+    ('vendor/js-yaml.min.js', {'defer': ''}),
+    'adopters.js',
+    'related_packages.js',
+    'related_articles.js',
+]
+
+# Endpoint the browser tries first for the freshest rosdistro cache data, served
+# from the same origin as the docs. This path is not provided in production yet,
+# so the page falls back to the gzip snapshot bundled into _static at build time.
+# Override with ROS_RELATED_PACKAGES_PROXY_URL, or set that to an empty string to
+# use the bundled snapshot only. See plugins/ros_related_packages.md.
+def _normalize_ros_related_packages_proxy_url(raw: str) -> str:
+    """Return a browser-safe proxy template.
+
+    On Windows, GNU make / MSYS (common even when the terminal is PowerShell) can
+    rewrite `/api/...` into `C:/Program Files/Git/api/...`. Recover the
+    intended path on the same origin when that happens.
+    """
+    value = (raw or '').strip()
+    if not value:
+        return ''
+
+    normalized = value.replace('\\', '/')
+    marker = '/api/rosdistro-cache/'
+    idx = normalized.find(marker)
+    if idx != -1:
+        return normalized[idx:]
+
+    if normalized.startswith('api/rosdistro-cache/'):
+        return '/' + normalized
+
+    return value
+
+
+_DEFAULT_ROS_RELATED_PACKAGES_PROXY_URL = (
+    '/api/rosdistro-cache/{distro}-cache.yaml.gz'
+)
+
+ros_related_packages_proxy_url = _normalize_ros_related_packages_proxy_url(
+    os.environ.get(
+        'ROS_RELATED_PACKAGES_PROXY_URL',
+        _DEFAULT_ROS_RELATED_PACKAGES_PROXY_URL,
+    )
+)
+
+extensions.append('ros_related_packages')
 
 # -- Options for HTMLHelp output ------------------------------------------
 
@@ -186,6 +270,14 @@ html_css_files = ['custom.css']
 htmlhelp_basename = 'ros2_docsdoc'
 
 html_baseurl = 'https://docs.ros.org/en'
+
+# -- Options for Open Graph (sphinxext-opengraph) -------------------------
+
+# Default settings for fallback/local builds
+ogp_site_url = 'https://docs.ros.org/en/rolling/'
+ogp_site_name = 'ROS 2 Documentation'
+ogp_image = '_static/rolling-small.png'
+
 
 # The sitemap_url_scheme is used by the sitemap generator to figure out how
 # to generate links.  Essentially, the sitemap generator uses the following:
@@ -198,13 +290,34 @@ class RedirectFrom(Directive):
 
     has_content = True
     template_name = 'layout.html'
-    redirections = {}
+
+    # Redirections are stored on the build environment rather than on this
+    # class so that they survive parallel reads, where each reader process
+    # has its own copy of the class. They are keyed by the docname that was
+    # read, then by the source file declaring them, so that purging a doc
+    # also drops entries that came from snippets it includes.
 
     @classmethod
     def register(cls, app):
         app.connect('html-collect-pages', cls.generate)
+        app.connect('env-purge-doc', cls.purge)
+        app.connect('env-merge-info', cls.merge)
         app.add_directive('redirect-from', cls)
         return app
+
+    @staticmethod
+    def purge(app, env, docname):
+        if hasattr(env, 'redirections'):
+            env.redirections.pop(docname, None)
+
+    @staticmethod
+    def merge(app, env, docnames, other):
+        if not hasattr(env, 'redirections'):
+            env.redirections = {}
+        other_redirections = getattr(other, 'redirections', {})
+        for docname in docnames:
+            if docname in other_redirections:
+                env.redirections[docname] = other_redirections[docname]
 
     @classmethod
     def generate(cls, app):
@@ -219,12 +332,13 @@ class RedirectFrom(Directive):
                 window.location.href = '{url}';
             </script>
         """
-        redirections = {
-            os.path.splitext(os.path.relpath(
-                document_path, app.srcdir
-            ))[0]: redirect_urls
-            for document_path, redirect_urls in cls.redirections.items()
-        }
+        redirections = {}
+        for doc_redirections in getattr(app.env, 'redirections', {}).values():
+            for document_path, redirect_urls in doc_redirections.items():
+                canonical_url = os.path.splitext(os.path.relpath(
+                    document_path, app.srcdir
+                ))[0]
+                redirections.setdefault(canonical_url, set()).update(redirect_urls)
         redirection_conflict = next((
             (canon_1, canon_2, redirs_1.intersection(redirs_2))
             for (canon_1, redirs_1), (canon_2, redirs_2)
@@ -272,10 +386,13 @@ class RedirectFrom(Directive):
                 yield (redirect_url, context, cls.template_name)
 
     def run(self):
+        env = self.state.document.settings.env
+        if not hasattr(env, 'redirections'):
+            env.redirections = {}
         document_path = self.state.document.current_source
-        if document_path not in RedirectFrom.redirections:
-            RedirectFrom.redirections[document_path] = set()
-        RedirectFrom.redirections[document_path].update(self.content)
+        env.redirections.setdefault(env.docname, {}).setdefault(
+            document_path, set()
+        ).update(self.content)
         return []
 
 
@@ -306,9 +423,12 @@ def smv_rewrite_configs(app, config):
     # to rewrite the various configuration items with the current version.
     if app.config.smv_current_version != '':
         app.config.html_baseurl = app.config.html_baseurl + '/' + app.config.smv_current_version
+        app.config.ogp_site_url = app.config.html_baseurl + '/'
         app.config.project = 'ROS 2 Documentation: ' + app.config.smv_current_version.title()
 
         app.config.html_logo = 'source/Releases/' + app.config.smv_current_version + '-small.png'
+        app.config.ogp_image = '_static/' + app.config.smv_current_version + '-small.png'
+
 
         # Override default values
         distro = app.config.smv_current_version
@@ -316,7 +436,12 @@ def smv_rewrite_configs(app, config):
             'DISTRO': distro,
             'DISTRO_TITLE': distro.title(),
             'DISTRO_TITLE_FULL': distro_full_names[distro],
+            'DISTRO_UBUNTU_DEB_PLATFORM': distro_ubuntu_deb_platform.get(
+                distro, 'Ubuntu Noble (24.04)'
+            ),
+            'DISTRO_ARM_STATUS_SUFFIX': distro_arm_status_suffix.get(distro, 'unv8'),
             'REPOS_FILE_BRANCH' : distro,
+            'PRODUCT': 'ROS 2',
         }
 
 def github_link_rewrite_branch(app, pagename, templatename, context, doctree):

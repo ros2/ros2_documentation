@@ -1,11 +1,23 @@
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. redirect-from::
 
    Alpha-Overview
+   Get-Started/Releases/Alpha-Overview
 
 Alphas
 ======
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -19,7 +31,7 @@ ROS 2 alpha8 release (code name *Hook-and-Loop*; October 2016)
 Changes to supported DDS vendors
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ROS 2 supports multiple middleware implementations (see `this page <../../Concepts/Intermediate/About-Different-Middleware-Vendors>` for more details).
+ROS 2 supports multiple middleware implementations (see :doc:`this page <../ROS-Framework/middleware/About-Different-Middleware-Vendors>` for more details).
 Until Alpha 8, ROS 2 was supporting ROS middleware implementations for eProsima's Fast RTPS, RTI's Connext and PrismTech's OpenSplice.
 To streamline our efforts, as of Alpha 8, Fast RTPS and Connext (static) will be supported, with Fast RTPS (`now Apache 2.0-licensed <http://www.eprosima.com/index.php/company-all/news/61-eprosima-goes-apache>`__) shipped as the default.
 
@@ -31,7 +43,6 @@ You should not expect to switch from ROS 1 to ROS 2, nor should you expect to bu
 Rather, you should expect to try out some demos, explore the code, and perhaps write your own demos.
 
 The improvements included in this release are:
-
 
 * Several improvements to Fast RTPS and its rmw implementation
 
@@ -48,7 +59,8 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha7 release (code name *Glue Gun*\ ; July 2016)
 --------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 New version of Ubuntu required
@@ -65,7 +77,6 @@ Rather, you should expect to try out some demos, explore the code, and perhaps w
 
 The major features included in this release are:
 
-
 * Graph API functionality: wait_for_service
 
   * Added interfaces in rclcpp and make use of them in examples, demos, and tests
@@ -81,7 +92,8 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha6 release (code name *Fastener*; June 2016)
 ------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 Scope
@@ -96,7 +108,6 @@ should expect to try out some demos, explore the code, and perhaps write
 your own demos.
 
 The major features included in this release are:
-
 
 * Graph API functionality: wait_for_service
 
@@ -116,9 +127,9 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha5 release (code name *Epoxy*; April 2016)
 ------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
-
 
 Scope
 ^^^^^
@@ -133,7 +144,6 @@ your own demos.
 
 The major features included in this release are:
 
-
 * Support for C data structures in Fast RTPS and Connext Dynamic rmw implementations.
 * Support services in C.
 * Added 32-bit and 64-bit ARM as experimentally supported platforms.
@@ -144,7 +154,8 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha4 release (code name *Duct tape*; February 2016)
 -----------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 Background
@@ -165,7 +176,7 @@ Status
 On February 17, 2016, we are releasing ROS 2 alpha4,
 code-named **Duct tape**.
 Our primary goal with this release is to add more features, while also addressing the feedback we received for the previous releases.
-To that end, we built a set of `demos <../../Tutorials>` that
+To that end, we built a set of tutorials that
 show some of the key features of ROS 2.
 We encourage you to try out those
 demos, look at the code that implements them, and `provide
@@ -192,7 +203,6 @@ your own demos.
 
 The major features included in this release are:
 
-
 * Improved type support infrastructure, including support for C
 * Preliminary Python client library, only publishers and subscriptions are supported. Beware, the API is subject to change and is far from complete!
 * Added structures for ROS time in C API (still needs C++ API)
@@ -205,9 +215,9 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha3 release (code name *Cement*; December 2015)
 ----------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
-
 
 Background
 ^^^^^^^^^^
@@ -227,7 +237,7 @@ Status
 On December 18, 2015, we are releasing ROS 2 alpha3,
 code-named **Cement**.
 Our primary goal with this release is to add more features, while also addressing the feedback we received for the previous releases.
-To that end, we built a set of `demos <../../Tutorials>` that
+To that end, we built a set of tutorials that
 show some of the key features of ROS 2.
 We encourage you to try out those
 demos, look at the code that implements them, and `provide
@@ -253,7 +263,6 @@ should expect to try out some demos, explore the code, and perhaps write
 your own demos.
 
 The major features included in this release are:
-
 
 * Updated ``rcl`` interface.
 
@@ -276,7 +285,8 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha2 release (code name *Baling wire*; October 2015)
 --------------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 Background
@@ -293,14 +303,13 @@ For a deeper treatment of those changes and their
 rationale, consult the other `ROS 2 design
 articles <https://design.ros2.org>`__.
 
-
 Status
 ^^^^^^
 
 On November 3, 2015, we are releasing ROS 2 alpha2,
 code-named **Baling wire**.
 Our primary goal with this release is to add more features, while also addressing the feedback we received for the previous alpha 1 release.
-To that end, we built a set of `demos <../../Tutorials>` that
+To that end, we built a set of tutorials that
 show some of the key features of ROS 2.
 We encourage you to try out those
 demos, look at the code that implements them, and `provide
@@ -308,13 +317,11 @@ feedback <../../Contact>`.
 We're especially interested to know how well (or
 poorly) we're addressing use cases that are important to you.
 
-
 Intended audience
 ^^^^^^^^^^^^^^^^^
 
 While everyone is welcome to try out the demos and look through the code, we're aiming this release at people who are already experienced with ROS 1 development.
 At this point, the ROS 2 documentation is pretty sparse and much of the system is explained by way of how it compares to ROS 1.
-
 
 Scope
 ^^^^^
@@ -328,7 +335,6 @@ should expect to try out some demos, explore the code, and perhaps write
 your own demos.
 
 The major features included in this release are:
-
 
 * Support for custom allocators in rclcpp, useful for real-time messaging
 * Feature parity of Windows with Linux/OSX, including workspace management, services and parameters
@@ -341,7 +347,8 @@ The next steps are described in the `Roadmap <../../The-ROS2-Project/Roadmap>`.
 ROS 2 alpha1 release (code name *Anchor*; August 2015)
 --------------------------------------------------------
 
-.. contents:: Table of Contents
+.. contents:: Contents
+   :depth: 2
    :local:
 
 Background
@@ -358,7 +365,6 @@ For a deeper treatment of those changes and their
 rationale, consult the other `ROS 2 design
 articles <https://design.ros2.org>`__.
 
-
 Status
 ^^^^^^
 
@@ -367,7 +373,7 @@ code-named **Anchor**.
 Our primary goal with this release is to give
 you the opportunity to understand how ROS 2 works, in particular how it
 differs from ROS 1.
-To that end, we built a set of `demos <../../Tutorials>` that
+To that end, we built a set of tutorials that
 show some of the key features of ROS 2.
 We encourage you to try out those
 demos, look at the code that implements them, and `provide
@@ -375,13 +381,11 @@ feedback <../../Contact>`.
 We're especially interested to know how well (or
 poorly) we're addressing use cases that are important to you.
 
-
 Intended audience
 ^^^^^^^^^^^^^^^^^
 
 While everyone is welcome to try out the demos and look through the code, we're aiming this release at people who are already experienced with ROS 1 development.
 At this point, the ROS 2 documentation is pretty sparse and much of the system is explained by way of how it compares to ROS 1.
-
 
 Scope
 ^^^^^
@@ -396,14 +400,13 @@ your own demos.
 
 The major features included in this release are:
 
-
 * Discovery, transport, and serialization `use DDS <https://design.ros2.org/articles/ros_on_dds.html>`__
 * Support `multiple DDS vendors <https://design.ros2.org/articles/ros_on_dds.html#vendors-and-licensing>`__
 * Support messaging primitives: topics (publish / subscribe), services (request / response), and parameters
 * Support Linux (Ubuntu Trusty), OS X (Yosemite) and Windows (8)
-* `Use quality-of-service settings to handle lossy networks <../Tutorials/Demos/Quality-of-Service>`
-* `Communicate inter-process or intra-process with the same API <../Tutorials/Demos/Intra-Process-Communication>`
-* `Write real-time safe code that uses the ROS 2 APIs <../Tutorials/Demos/Real-Time-Programming>`
+* `Use quality-of-service settings to handle lossy networks </ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings>`
+* `Communicate inter-process or intra-process with the same API </ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication>`
+* `Write real-time safe code that uses the ROS 2 APIs </Capabilities/Motion-planning/Real-Time-Programming>`
 * `Run ROS 2 on "bare-metal" microcontrollers (no operating system) <https://github.com/ros2/freertps/wiki>`__
 * `Bridge communication between ROS 1 and ROS 2 <https://github.com/ros2/ros1_bridge/blob/master/README.md>`__
 

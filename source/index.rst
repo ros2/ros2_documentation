@@ -1,3 +1,10 @@
+.. meta::
+   :contentType: about
+   :experience: beginner
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. redirect-from::
 
   Docs-Guide
@@ -5,26 +12,36 @@
 ROS 2 Documentation
 ===================
 
+.. short-description::
+   The Robot Operating System (ROS) is a set of software libraries and tools for building robot applications.
+   From drivers and state-of-the-art algorithms to powerful developer tools, ROS has the open source tools you need for your next robotics project.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
+   :depth: 2
+   :local:
+
 .. toctree::
    :titlesonly:
    :maxdepth: 1
    :hidden:
 
-   Installation
+   About-ROS
+   Get-Started
    Releases
-   Tutorials
-   How-To-Guides
-   Concepts
-   Contact
+   ROS-Framework
+   Developer-Tools
+   Capabilities
+   Integrations-and-related
+   Migration-and-Upgrades
    The-ROS2-Project
-   Package-Docs
-   Related-Projects
-   Glossary
+   Contact
    Citations
 
-
-**The Robot Operating System (ROS) is a set of software libraries and tools for building robot applications.**
-From drivers and state-of-the-art algorithms to powerful developer tools, ROS has the open source tools you need for your next robotics project.
+:ref:`Learn more about ROS <AboutROS>`
 
 Since ROS was started in 2007, a lot has changed in the robotics and ROS community.
 The goal of the ROS 2 project is to adapt to these changes, leveraging what is great about ROS 1 and improving what isn't.
@@ -40,37 +57,37 @@ If you use ROS 2 in your work, please see :doc:`Citations <Citations>` to cite R
 Getting started
 ---------------
 
-* :doc:`Installation <Installation>`
+* :doc:`Installation <Get-Started/Installation>`
 
   - Instructions to set up ROS 2 for the first time
 
-* :doc:`Tutorials <Tutorials>`
+* :doc:`First-Steps`
 
   - The best place to start for new users!
   - Hands-on sample projects that help you build a progression of necessary skills
 
-* :doc:`How-To-Guides`
+* :doc:`Developer-Tools`
 
   - Quick answers to your "How do I...?"
-    questions without working through the :doc:`Tutorials <Tutorials>`
+    questions without working through the tutorials
 
-* :doc:`Concepts <Concepts>`
+* :doc:`Capabilities <Capabilities>`
 
-  - High-level explanations of core ROS 2 concepts covered in the :doc:`Tutorials <Tutorials>`
+  - High-level explanations of core ROS 2 concepts
 
 * :doc:`Contact <Contact>`
 
   - Answers to your questions or a forum to start a discussion
 
 
-The ROS 2 project
------------------
+The ROS 2 Community
+-------------------
 
 If you're interested in the advancement of the ROS 2 project:
 
 * :doc:`Contributing <The-ROS2-Project/Contributing>`
 
-  - Best practices and methodology for contributing to ROS 2, as well as instructions for migrating existing ROS 1 content to ROS 2
+  - Best practices and methodology for contributing code, documentation, and other improvements to ROS 2, as well as instructions for migrating existing ROS 1 documentation to ROS 2
 
 * :doc:`Distributions <Releases>`
 
@@ -94,28 +111,32 @@ If you're interested in the advancement of the ROS 2 project:
 
 * :doc:`Project Governance <The-ROS2-Project/Governance>`
 
-  - Information about the ROS Technical Steering Committee, Working Groups, and upcoming events
+  - Information about the Open Source Robotics Alliance, the ROS Project Management Committee, official Working Groups, and upcoming events
 
 * :doc:`Marketing <The-ROS2-Project/Marketing>`
 
   - Downloadable marketing materials
   - `Information about the ROS trademark <https://www.ros.org/blog/media/>`__
 
+* :doc:`Adopters <The-ROS2-Project/Adopters>`
+
+  - Organizations and projects using ROS
+
 ROS community resources
 -----------------------
 
 If you need help, have an idea, or would like to contribute to the project, please visit our ROS community resources.
 
-* `Official ROS Discord Channel for discussion and support <https://discord.com/servers/open-robotics-1077825543698927656>`__ (ROS 1, ROS 2)
+* `Official ROS Zulip Channel for discussion and support <https://openrobotics.zulipchat.com/>`__ (ROS 1, ROS 2)
 
 * `Robotics Stack Exchange - community Q&A website <https://robotics.stackexchange.com/>`__ (ROS 1, ROS 2)
 
-  - See :ref:`Contact Page <Using Robotics Stack Exchange>` for more information
+  - See the :doc:`Contact Page <Contact>` for more information
 
-* `ROS Discourse <https://discourse.ros.org/>`__ (ROS 1, ROS 2)
+* `Open Robotics Discourse <https://discourse.openrobotics.org/>`__ (ROS 1, ROS 2)
 
   - Forum for general discussions and announcements for the ROS community
-  - See the :ref:`Contact Page <Using ROS Discourse>` for more information
+  - See the :doc:`Contact Page <Contact>` for more information
 
 * `ROS Index <https://index.ros.org/>`__ (ROS 1, ROS 2)
 
@@ -129,10 +150,15 @@ If you need help, have an idea, or would like to contribute to the project, plea
 
   - Check the current status of ROS resources like Discourse or the ROS build farm.
 
+* `ROS Infrastructure Project Page <https://infrastructure.openrobotics.org/>`__ (ROS 1, ROS 2)
+
+  - The ROS Infrastructure Project maintains the `ROS Build Farm <https://build.ros2.org/>`__ which builds the binary packages available on `ROS Index <https://index.ros.org/>`__.
+  - The ROS Infrastructure Project also develops and maintains tools commonly associated with ROS like `Bloom <https://bloom.readthedocs.io/>`__ and `Colcon <https://colcon.readthedocs.io/en/released/>`__.
+
 General ROS project resources
 -----------------------------
 
-* `ROS Enhancement Proposals (REPs) <https://ros.org/reps/rep-0000.html>`__ (ROS 1, ROS 2)
+* `Robotics Enhancement Proposals (REPs) <https://reps.openrobotics.org/>`__ (ROS 1, ROS 2)
 
   - Proposals for new designs and conventions
 
@@ -189,4 +215,4 @@ Deprecated
 * `ROS 2 Design <http://design.ros2.org/>`__
 
   - Early design decisions behind ROS 2 development
-  - New design proposals should be submitted via `ROS Enhancement Proposals (REPs) <https://ros.org/reps/rep-0000.html>`__
+  - New design proposals should be submitted via `Robotics Enhancement Proposals (REPs) <https://reps.openrobotics.org/>`__

@@ -2,12 +2,27 @@
 
   Feature-Ideas
 
+.. meta::
+   :contentType: reference
+   :experience: beginner, intermediate, expert
+   :area: community
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. _FeatureIdeas:
 
-Feature Ideas
+Feature ideas
 =============
 
-.. contents:: Table of Contents
+.. short-description::
+   Feature ideas help contributors find areas where their work can improve the ROS ecosystem.
+   This article lists potential design, infrastructure, tooling, and documentation improvements, and explains how to get guidance before starting a new contribution.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -152,3 +167,10 @@ Reducing Technical Debt
 * Address / classify pending tickets
 * Address TODOs in code / docs
 * Remove tinyxml as a dependency
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

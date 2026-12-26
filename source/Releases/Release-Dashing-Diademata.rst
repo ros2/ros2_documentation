@@ -1,16 +1,32 @@
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases/Release-Dashing-Diademata
+
 Dashing Diademata (``dashing``)
 ===============================
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
-*Dashing Diademata* is the fourth release of ROS 2.
+.. short-description::
+  *Dashing Diademata* is the fourth release of ROS 2.
 
 Supported Platforms
 -------------------
 
-Dashing Diademata is primarily supported on the following platforms:
+Dashing Diademata supports the following platforms according to `the platform support tiers </The-ROS2-Project/Platform-Support-Tiers>`:
 
 Tier 1 platforms:
 
@@ -27,7 +43,134 @@ Tier 3 platforms:
 * Debian Stretch (9): ``amd64``, ``arm64`` and ``arm32``
 * OpenEmbedded Thud (2.6) / webOS OSE: ``arm32`` and ``x86``
 
-For more information about RMW implementations, compiler / interpreter versions, and system dependency versions see `REP 2000 <https://www.ros.org/reps/rep-2000.html#dashing-diademata-may-2019-may-2021>`__.
+Targeted platforms:
+
++--------------+----------------------+----------------------+--------------------+--------------------+----------------+
+| Architecture | Ubuntu Bionic        | MacOS Sierra         | Windows 10         | Debian Stretch     | OpenEmbedded / |
+|              | (18.04)              | (10.12)              | (VS2019)           | (9)                | webOS OSE      |
++==============+======================+======================+====================+====================+================+
+| amd64        | Tier 1 [d][a][s]     | Tier 1 [a][s]        | Tier 1 [a][s]      | Tier 3 [s]         |                |
++--------------+----------------------+----------------------+--------------------+--------------------+----------------+
+| arm64        | Tier 1 [d][a][s]     |                      |                    | Tier 3 [s]         | Tier 3 [s]     |
++--------------+----------------------+----------------------+--------------------+--------------------+----------------+
+| arm32        | Tier 2 [a][s]        |                      |                    | Tier 3 [s]         | Tier 3 [s]     |
++--------------+----------------------+----------------------+--------------------+--------------------+----------------+
+
+The following indicators show what delivery mechanisms are available for
+each platform.
+
+\" \[d\] \" Debian packages will be provided for this platform for
+packages submitted to the rosdistro.
+
+\" \[a\] \" Binary releases are provided as a single archive per
+platform containing all packages in the Dashing ROS 2 repos file[^6].
+
+\" \[s\] \" Compilation from source.
+
+Middleware Implementation Support:
+
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+| Middleware Library       | Middleware Provider | Support Level | Platforms                | Architectures            |
++==========================+=====================+===============+==========================+==========================+
+| rmw_fastrtps_cpp*        | eProsima Fast-RTPS  | Tier 1        | All Platforms            | All Architectures        |
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+| rmw_connext_cpp          | RTI Connext         | Tier 1        | All Platforms except     | All Architectures except |
+|                          |                     |               | Debian and OpenEmbedded  | arm64/arm32              |
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+| rmw_cyclonedds_cpp       | Eclipse Cyclone DDS | Tier 2        | All Platforms            | All Architectures        |
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+| rmw_opensplice_cpp       | ADLink OpenSplice   | Tier 2        | All Platforms except     | All Architectures        |
+|                          |                     |               | Debian and OpenEmbedded  |                          |
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+| rmw_fastrtps_dynamic_cpp | eProsima Fast-RTPS  | Tier 2        | All Platforms            | All Architectures        |
++--------------------------+---------------------+---------------+--------------------------+--------------------------+
+
+\" \* \" means default RMW implementation.
+
+Middleware implementation support is dependent upon the platform support
+tier. For example a Tier 1 middleware implementation on a Tier 2
+platform can only receive Tier 2 support.
+
+Minimum language requirements:
+
+- C++14
+- Python 3.5
+
+Dependency Requirements:
+
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+|              | Required Support                                    | Recommended Support                     |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Package      | Ubuntu Bionic   | MacOS**         | Windows 10**    | Debian Stretch  | OpenEmbedded**        |
++==============+=================+=================+=================+=================+=======================+
+| CMake        | 3.10.2          | 3.14.4          | 3.14.4          | 3.7.2           | 3.16.1 / 3.12.2***    |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| EmPY         | 3.3.2                                                                                         |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Gazebo       | 9.0.0           | 9.9.0           | N/A             | 9.8.0*          | N/A                   |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Ogre         | 1.10*                                                                 | N/A                   |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| OpenCV       | 3.2.0           | 4.1.0           | 3.4.6*          | 3.2*            | 4.1.0 / 3.2.0***      |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| OpenSSL      | 1.1.0g          | 1.0.2r          | 1.0.2r          | 1.1.0j          | 1.1.1d / 1.1.1b***    |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Poco         | 1.8.0           | 1.9.0           | 1.8.0*          | 1.8.0*          | 1.9.4                 |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Python       | 3.6.5           | 3.7.3           | 3.7.3           | 3.5.3           | 3.8.2 / 3.7.5***      |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Qt           | 5.9.5           | 5.12.3          | 5.10.0          | 5.7.1           | 5.14.1 / 5.12.5***    |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+|              |                 | **Linux only**                    |                                         |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| PCL          | 1.8.1           | N/A             | N/A             | 1.8.0           | 1.8.1                 |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| **RMW DDS Middleware Providers**                                                                             |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Connext DDS  | 5.3.1                                               | N/A                                     |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Cyclone DDS  | 0.7.x (Coquette)                                                                              |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| Fast-RTPS    | 1.8.0                                                                                         |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+| OpenSplice   | 6.9.190403OSS                                                         | N/A                   |
++--------------+-----------------+-----------------+-----------------+-----------------+-----------------------+
+
+\" \* \" means that this is not the upstream version (available on the
+official Operating System repositories) but a package distributed by
+OSRF or the community (package built and distributed on custom
+repositories).
+
+\" \*\* \" Rolling distributions will see multiple version changes of
+these dependencies during their lifetime. The versions shown for
+OpenEmbedded are those provided by the 3.1 Dunfell release series; the
+versions provided by the other supported release series are listed here:
+<https://github.com/ros/meta-ros/wiki/Package-Version-Differences> .
+Note that the OpenEmbedded releases series for which a ROS distro has
+support will change during its support time frame, as per the
+OpenEmbedded support policy shown here:
+<https://github.com/ros/meta-ros/wiki/Policies#openembedded-release-series-support>
+. However, it will always be supported by least one stable OpenEmbedded
+release series.
+
+\" \*\*\* \" webOS OSE provides this different version.
+
+This document only captures the version at the first release of a ROS
+distribution and will not be updated as the dependencies move forward.
+These versions are thus a low watermark.
+
+Package manager use for dependencies:
+
+- Ubuntu, Debian: apt
+- MacOS: Homebrew, pip
+- Windows: Chocolatey, pip
+- OpenEmbedded: opkg
+
+Build System Support:
+
+- ament_cmake
+- cmake
+- setuptools
 
 Installation
 ------------
@@ -39,9 +182,9 @@ New features in this ROS 2 release
 
 A few features and improvements we would like to highlight:
 
-* :doc:`Components <../Tutorials/Intermediate/Composition>` are now the recommended way to write your node.
+* :doc:`Components <../ROS-Framework/nodes/Working-with-nodes/Composition>` are now the recommended way to write your node.
   They can be used standalone as well as being composed within a process and both ways are fully support from ``launch`` files.
-* The :doc:`intra-process communication <../Tutorials/Demos/Intra-Process-Communication>` (C++ only) has been improved - both in terms of latency as well as minimizing copies.
+* The :doc:`intra-process communication <../ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication>` (C++ only) has been improved - both in terms of latency as well as minimizing copies.
 * The Python client library has been updated to match most of the C++ equivalent and some important bug fixes and improvements have landed related to memory usage and performance.
 * Parameters are now a complete alternative to ``dynamic_reconfigure`` from ROS 1 including constraints like ranges or being read-only.
 * By relying on (a subset of) `IDL 4.2 <https://www.omg.org/spec/IDL/4.2>`__ for the message generation pipeline it is now possible to use ``.idl`` files (beside ``.msg`` / ``.srv`` / ``.action`` files).
@@ -51,7 +194,6 @@ A few features and improvements we would like to highlight:
 * MoveIt 2 `alpha release <https://github.com/AcutronicRobotics/moveit2/releases/tag/moveit_2_alpha>`__.
 
 Please see the `Dashing meta ticket <https://github.com/ros2/ros2/issues/607>`__ on GitHub, which contains more information as well as references to specific tickets with additional details.
-
 
 Changes since the Crystal release
 ---------------------------------
@@ -347,7 +489,6 @@ See the pull request (and connected pull requests) that introduced the QoS chang
   - https://github.com/ros2/robot_state_publisher/pull/19
   - and others...
 
-
 Changes Due to Declare Parameter Change
 """""""""""""""""""""""""""""""""""""""
 
@@ -499,7 +640,7 @@ If not present, registration macros must be added to the project's CMake.
   add_library(listener src/listener.cpp)
   rclcpp_components_register_nodes(listener "composition::Listener")
 
-For more information on composition, see `the tutorial <../Tutorials/Intermediate/Writing-a-Composable-Node>`
+For more information on composition, see `the tutorial </ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node>`
 
 rclpy
 ^^^^^
@@ -569,7 +710,6 @@ See the issue and pull request related to introducing this change for more detai
 
 - https://github.com/ros2/rclpy/issues/342
 - https://github.com/ros2/rclpy/pull/344
-
 
 Changes Due to Declare Parameter Change
 """""""""""""""""""""""""""""""""""""""
@@ -806,4 +946,4 @@ A few milestones leading up to the release:
 
     Wed. May 29th
         Freeze rosdistro.
-        No PRs for Dashing on the `rosdistro` repo will be merged (reopens after the release announcement).
+        No PRs for Dashing on the rosdistro repo will be merged (reopens after the release announcement).

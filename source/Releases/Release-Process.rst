@@ -1,9 +1,28 @@
+.. meta::
+   :contentType: reference
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases/Release-Process
+
 Development process for a release
 =================================
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
+
+.. short-description::
+  Each ROS 2 distribution goes through a process of development more than a year long that begins prior to the release of the previous distribution.
+  This article provides a high-level view of this development process.
 
 Each ROS 2 distribution goes through a process of development more than a year long that begins prior to the release of the previous distribution.
 Below is a high-level view of this development process.
@@ -19,7 +38,7 @@ For the progress through this process for a specific release, see that release's
    * - Item
      - Notes
    * - Find the ROS Boss
-     - The "ROS Boss" is the person in charge of shepherding a distribution through the development, release, update, and EOL'ing stages of its life. They are chosen from the internal ROS 2 team at Open Robotics.
+     - The "ROS Boss" is the person in charge of shepherding a distribution through the development, release, update, and EOL'ing stages of its life. They are chosen from the ROS PMC.
    * - Run process to choose the distribution name
      - The ROS Boss curates the process of choosing the distribution's name, using input from sources such as the community and potential naming conflicts.
    * - Create distribution's documentation page
@@ -27,11 +46,11 @@ For the progress through this process for a specific release, see that release's
    * - Set release timeline
      - The final weeks leading up to release day (usually, World Turtle Day) are hectic and full of deadlines, such as when to freeze the default RMW implementation. These deadlines must be planned well in advance.
    * - Produce roadmap
-     - While every contributor to ROS has their own planned features for each distribution, we try to maintain an overall roadmap of the new features and significant changes we expect to see in the distribution. The ROS Boss and the leader of the ROS 2 development team at Open Robotics work together with the ROS 2 TSC and other interested parties to produce a roadmap that is achievable in the time available and meets the needs of the ROS community.
+     - While every contributor to ROS has their own planned features for each distribution, we try to maintain an overall roadmap of the new features and significant changes we expect to see in the distribution. The ROS Boss and the ROS Project Leader work together with the ROS PMC, the OSRA TGC and other interested parties to produce a roadmap that is achievable in the time available and meets the needs of the ROS community.
    * - Announce roadmap
      - The list of planned features and significant changes is made public, via a GitHub issue that will track the progress on developing each item in the roadmap. Of course, this does not mean that the roadmap is fixed at this point, as development plans can change and we always (and frequently do) welcome new contributions even if they are not on the planned roadmap.
    * - Set target platforms and major dependencies
-     - The target platforms, in terms of operating system, distribution and version, must be set far enough in advance for development work on the infrastructure (such as support in the build farm) to proceed. Similarly, the versions of each major dependency (which Python version, which compiler(s), which version of Eigen, etc.) must also be fixed. This is done via an update to `REP-2000 <https://ros.org/reps/rep-2000.html>`__.
+     - The target platforms, in terms of operating system, distribution and version, must be set far enough in advance for development work on the infrastructure (such as support in the build farm) to proceed. Similarly, the versions of each major dependency (which Python version, which compiler(s), which version of Eigen, etc.) must also be fixed. This is done via an update to `REP-2000 <https://reps.openrobotics.org/rep-2000/>`__.
    * - Add platform support to the build farm
      - The build farm is a critical part of the infrastructure supporting a ROS 2 distribution. It provides continuous integration facilities that help us maintain quality, and it builds the binary packages the community relies on to avoid building ROS 2 and packages from source. If the target platforms differ from the previous ROS 2 distribution, then the necessary support must be added to the build farm.
    * - Commission logo and related artwork

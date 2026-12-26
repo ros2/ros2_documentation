@@ -2,10 +2,29 @@
 
   Marketing
 
+.. meta::
+   :contentType: about
+   :experience: beginner, intermediate, expert
+   :area: community
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
 .. _Marketing:
 
 Marketing
 =========
+
+.. short-description::
+   Marketing materials help ROS contributors and advocates share consistent branding, artwork, and promotional resources with their communities.
+   This article provides links to approved ROS artwork, merchandise, and brochure materials for use in outreach, events, and adoption efforts.
+
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
+   :depth: 2
+   :local:
 
 General Use ROS Artwork
 -----------------------
@@ -36,3 +55,10 @@ Available formats:
 * :download:`A4 (for print) <Marketing/documents/ros2-brochure-a4-print.pdf>`
 * :download:`US Letter (for web/email) <Marketing/documents/ros2-brochure-ltr-web.pdf>`
 * :download:`US Letter (for print) <Marketing/documents/ros2-brochure-ltr-print.pdf>`
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

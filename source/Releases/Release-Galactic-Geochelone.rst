@@ -1,3 +1,14 @@
+.. meta::
+   :contentType: release-note
+   :experience: intermediate, expert
+   :area: framework
+   :distribution: {DISTRO}
+   :product: {PRODUCT}
+
+.. redirect-from::
+
+    Get-Started/Releases/Release-Galactic-Geochelone
+
 .. _galactic-release:
 
 Galactic Geochelone (``galactic``)
@@ -8,18 +19,24 @@ Galactic Geochelone (``galactic``)
 
    Galactic-Geochelone-Complete-Changelog
 
-.. contents:: Table of Contents
+.. showmeta::
+   :order: area, contentType, experience
+   :labels: area=Area, contentType=Content type, experience=Level
+
+.. contents:: Contents
    :depth: 2
    :local:
 
-*Galactic Geochelone* is the seventh release of ROS 2.
+.. short-description::
+  *Galactic Geochelone* is the seventh release of ROS 2.
+
 What follows is highlights of the important changes and features in Galactic Geochelone since the last release.
 For a list of all of the changes since Foxy, see the `long form changelog <Galactic-Geochelone-Complete-Changelog>`.
 
 Supported Platforms
 -------------------
 
-Galactic Geochelone is primarily supported on the following platforms:
+Galactic Geochelone supports the following platforms according to `the platform support tiers </The-ROS2-Project/Platform-Support-Tiers>`:
 
 Tier 1 platforms:
 
@@ -37,7 +54,135 @@ Tier 3 platforms:
 * OpenEmbedded Thud (2.6) / webOS OSE: ``arm32`` and ``arm64``
 * Mac macOS 10.14 (Mojave): ``amd64``
 
-For more information about RMW implementations, compiler / interpreter versions, and system dependency versions see `REP 2000 <https://www.ros.org/reps/rep-2000.html>`__.
+Targeted platforms:
+
++--------------+------------------+--------------+------------------+-----------+-----------------+-----------------+
+| Architecture | Ubuntu Focal     | Windows 10   | RHEL 8           | macOS     | Debian Bullseye | OpenEmbedded /  |
+|              | (20.04)          | (VS2019)     |                  |           | (11)            | webOS OSE       |
++==============+==================+==============+==================+===========+=================+=================+
+| amd64        | Tier 1 [d][a][s] | Tier 1 [a][s]| Tier 2 [d][a][s] | Tier 3 [s]| Tier 3 [s]      |                 |
++--------------+------------------+--------------+------------------+-----------+-----------------+-----------------+
+| arm64        | Tier 1 [d][a][s] |              |                  |           | Tier 3 [s]      | Tier 3 [s]      |
++--------------+------------------+--------------+------------------+-----------+-----------------+-----------------+
+| arm32        | Tier 3 [s]       |              |                  |           | Tier 3 [s]      | Tier 3 [s]      |
++--------------+------------------+--------------+------------------+-----------+-----------------+-----------------+
+
+The following indicators show what delivery mechanisms are available for
+each platform.
+
+\" \[d\] \" Distribution-specific (Debian, RPM, etc.) packages will be
+provided for this platform for packages submitted to the rosdistro.
+
+\" \[a\] \" Binary releases are provided as a single archive per
+platform containing all packages in the Galactic ROS 2 repos file[^10].
+
+\" \[s\] \" Compilation from source.
+
+Middleware Implementation Support:
+
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+| Middleware Library       | Middleware Provider     | Support Level | Platforms                  | Architectures                |
++==========================+=========================+===============+============================+==============================+
+| rmw_cyclonedds_cpp*      | Eclipse Cyclone DDS     | Tier 1        | All Platforms              | All Architectures            |
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+| rmw_fastrtps_cpp         | eProsima Fast-DDS       | Tier 1        | All Platforms              | All Architectures            |
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+| rmw_connextdds           | RTI Connext             | Tier 1        | Ubuntu, Windows, and macOS | All Architectures except     |
+|                          |                         |               |                            | arm64                        |
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+| rmw_fastrtps_dynamic_cpp | eProsima Fast-DDS       | Tier 2        | All Platforms              | All Architectures            |
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+| rmw_gurumdds_cpp         | GurumNetworks GurumDDS  | Tier 3        | Ubuntu and Windows         | All Architectures except     |
+|                          |                         |               |                            | arm32                        |
++--------------------------+-------------------------+---------------+----------------------------+------------------------------+
+
+\" \* \" means default RMW implementation.
+
+Middleware implementation support is dependent upon the platform support
+tier. For example a Tier 1 middleware implementation on a Tier 2
+platform can only receive Tier 2 support.
+
+Minimum language requirements:
+
+- C++17
+- Python 3.6
+
+Dependency Requirements:
+
++------------+----------------------------+--------------------------------------------------------------------------------+
+|            | Required Support           | Recommended Support                                                            |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Package    | Ubuntu Focal| Windows 10** | RHEL 8   | macOS**  | Debian Bullseye | OpenEmbedded**                         |
++============+=============+==============+==========+==========+=================+========================================+
+| CMake      | 3.16.3      | 3.19.1       | 3.18.2   | 3.14.4   | 3.18.4          | 3.16.1 / 3.12.2****                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| EmPY       | 3.3.2                                                                                                       |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Gazebo     | 11.0.0*     | N/A          | N/A      | 11.0.0   | 11.0.0*         | N/A                                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Ignition   | Edifice*    | N/A          | N/A      | Edifice* | Edifice*        | N/A                                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Ogre       | 1.10*                                                              | N/A                                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| OpenCV     | 4.2.0       | 3.4.6*       | 3.4.6    | 4.2.0    | 4.5.1           | 4.1.0 / 3.2.0****                      |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| OpenSSL    | 1.1.1d      | 1.1.1i       | 1.1.1g   | 1.1.1f   | 1.1.1i          | 1.1.1d / 1.1.1b****                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Python     | 3.8.0       | 3.8.3        | 3.6.8    | 3.8.2    | 3.9.1           | 3.8.2 / 3.7.5****                      |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Qt         | 5.12.5      | 5.12.10      | 5.12.5   | 5.12.3   | 5.15.2          | 5.14.1 / 5.12.5****                    |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+|                                         | **Linux only**                                                                 |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| PCL        | 1.10.0      | N/A          | 1.11.1   | N/A      | 1.11.1          | 1.10.0                                 |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| **RMW DDS Middleware Providers**                                                                                         |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Cyclone DDS| 0.8.x (Réplique)                                                                                            |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Fast-DDS   | 2.3.x                                                                                                       |
++------------+-------------+--------------+----------+----------+-----------------+----------------------------------------+
+| Connext DDS| 5.3.1                      | N/A      | 5.3.1    | N/A                                                      |
++------------+----------------------------+----------+----------+----------------------------------------------------------+
+| Gurum DDS  | 2.7.x                      | N/A                                                                            |
++------------+----------------------------+--------------------------------------------------------------------------------+
+
+\" \* \" means that this is not the upstream version (available on the
+official Operating System repositories) but a package distributed by
+OSRF or the community (package built and distributed on custom
+repositories).
+
+\" \*\* \" Rolling distributions will see multiple version changes of
+these dependencies during their lifetime. The versions shown for
+OpenEmbedded are those provided by the 3.1 Dunfell release series; the
+versions provided by the other supported release series are listed here:
+<https://github.com/ros/meta-ros/wiki/Package-Version-Differences> .
+Note that the OpenEmbedded releases series for which a ROS distro has
+support will change during its support time frame, as per the
+OpenEmbedded support policy shown here:
+<https://github.com/ros/meta-ros/wiki/Policies#openembedded-release-series-support>
+. However, it will always be supported by least one stable OpenEmbedded
+release series.
+
+\" \*\*\*\* \" webOS OSE provides this different version.
+
+This document only captures the version at the first release of a ROS
+distribution and will not be updated as the dependencies move forward.
+These versions are thus a low watermark.
+
+Package manager use for dependencies:
+
+- Ubuntu, Debian: apt
+- Windows: Chocolatey, pip
+- macOS: Homebrew, pip
+- RHEL: dnf
+- OpenEmbedded: opkg
+
+Build System Support:
+
+- ament_cmake
+- cmake
+- setuptools
 
 Installation
 ------------
@@ -240,7 +385,7 @@ Tools to check for QoS incompatibilities
 
 Built on top of new QoS compatibility check APIs, ``ros2doctor`` and ``rqt_graph`` can now detect and report QoS incompatibilities between publishers and subscriptions.
 
-Given a publisher and a subscription with `incompatible QoS settings <../../Concepts/Intermediate/About-Quality-of-Service-Settings>`:
+Given a publisher and a subscription with `incompatible QoS settings </ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings>`:
 
 Terminal 1:
 
@@ -332,13 +477,11 @@ Terminal 1:
 
   $ ros2 run examples_rclcpp_minimal_publisher publisher_member_function_with_unique_network_flow_endpoints
 
-
 Terminal 2:
 
 .. code-block:: console
 
   $ ros2 run examples_rclcpp_minimal_subscriber subscriber_member_function_with_unique_network_flow_endpoints
-
 
 See the `Unique Network Flows design document <https://github.com/ros2/design/pull/304>`_ for further reference.
 
@@ -369,14 +512,12 @@ This new command lists installed plugins of various types that rosbag2 uses.
   $ ros2 bag list converter
   rosbag_v2_converter
 
-
 Compression implementation is a plugin
 """"""""""""""""""""""""""""""""""""""
 
 In Foxy, rosbag2 compression was hardcoded with a Zstd library implementation.
 This has been rearchitected so that compression implementations are a plugin, and can be swapped out without modifying the core rosbag2 codebase.
 The default plugin that ships with ``ros-galactic-rosbag2`` is still the Zstd plugin - but now more can be released and used, and by selectively installing packages Zstd could be excluded from an installation.
-
 
 Compress per-message
 """"""""""""""""""""
@@ -387,14 +528,12 @@ In Foxy, you could automatically compress each rosbag file as it was split (per-
 
   $ ros2 bag record --all --compression-format zstd --compression-mode message
 
-
 Rosbag2 Python API
 """""""""""""""""""""
 
 A new package ``rosbag2_py`` has been released in Galactic, which provides a Python API.
 This package is a ``pybind11`` binding around the C++ API.
 As of the initial Galactic release, it does not yet expose all functionality available via the ``rosbag2_cpp`` API, but it is the sole connection for the ``ros2 bag`` CLI tool, so a good deal of functionality is available.
-
 
 performance testing package and performance improvements
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -424,7 +563,6 @@ The following command will record all topics except for ones in ``/my_namespace/
 .. code-block:: console
 
   $ ros2 bag record --all --exclude "/my_namespace/*"
-
 
 ``ros2 bag reindex``
 """"""""""""""""""""
@@ -499,7 +637,6 @@ To play a single next message (only works while paused):
 
   $ ros2 service call /rosbag2_player/play_next rosbag2_interfaces/PlayNext
 
-
 Playback publishes /clock
 """""""""""""""""""""""""
 
@@ -511,7 +648,6 @@ To publish at the default rate of 40Hz:
 .. code-block:: console
 
   $ ros2 bag play my_bag --clock
-
 
 To publish at a specific rate, e.g., 100Hz:
 
@@ -528,7 +664,7 @@ Default RMW changed to Eclipse Cyclone DDS
 During the Galactic development process, the ROS 2 Technical Steering Committee `voted <https://discourse.ros.org/t/ros-2-galactic-default-middleware-announced/18064>`__ to change the default ROS middleware (RMW) to `Eclipse Cyclone DDS <https://github.com/eclipse-cyclonedds/cyclonedds>`__ project of `Eclipse Foundation <https://www.eclipse.org>`__.
 Without any configuration changes, users will get Eclipse Cyclone DDS by default.
 Fast DDS and Connext are still Tier-1 supported RMW vendors, and users can opt-in to use one of these RMWs at their discretion by using the ``RMW_IMPLEMENTATION`` environment variable.
-See the `Working with multiple RMW implementations guide <../../How-To-Guides/Working-with-multiple-RMW-implementations>` for more information.
+See the `Working with multiple RMW implementations guide </Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations>` for more information.
 
 Connext RMW changed to rmw_connextdds
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -540,8 +676,8 @@ Large improvements in testing and overall quality
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Galactic contains many changes that fix race conditions, plug memory leaks, and fix user reported problems.
-Besides these changes, there was a concerted effort during Galactic development to improve overall quality of the system by implementing `REP 2004 <https://www.ros.org/reps/rep-2004.html>`__.
-The ``rclcpp`` package and all of its dependencies (which include most of the ROS 2 non-Python core packages) were brought up to `Quality Level 1 <https://www.ros.org/reps/rep-2004.html#quality-level-1>`__ by:
+Besides these changes, there was a concerted effort during Galactic development to improve overall quality of the system by implementing `REP 2004 <https://reps.openrobotics.org/rep-2004/>`__.
+The ``rclcpp`` package and all of its dependencies (which include most of the ROS 2 non-Python core packages) were brought up to `Quality Level 1 <https://reps.openrobotics.org/rep-2004/#quality-level-1>`__ by:
 
 * Having a version policy (QL1 requirement 1)
 * Having a documented change control process (QL1 requirement 2)
@@ -634,7 +770,6 @@ If not, this is an example diff:
    -executor.spin_until_future_complete<MyResultT>(future);
    +executor.spin_until_future_complete<std::shared_future<MyResultT>>(future);
 
-
 For more details, see `ros2/rclcpp#1160 <https://github.com/ros2/rclcpp/pull/1160>`_.
 For an example of the needed changes in user code, see `ros-visualization/interactive_markers#72 <https://github.com/ros-visualization/interactive_markers/pull/72>`_.
 
@@ -676,9 +811,7 @@ or:
 
   RCLCPP_DEBUG(get_logger(), "Foo");
 
-
 This change removes some convenience from the logging macros, as ``std::string``\s are no longer accepted as the format argument.
-
 
 If you previously had code with no format arguments like:
 
@@ -752,17 +885,14 @@ Here is some example code using it.
     from rcl_interfaces.msg import ParameterType
     from rcl_interfaces.msg import SetParametersResult
 
-
     rclpy.init()
     node = rclpy.node.Node('callback_example')
     node.declare_parameter('my_param', 'initial value')
-
 
     def on_parameter_event(parameter_list):
         for parameter in parameter_list:
             node.get_logger().info(f'Got {parameter.name}={parameter.value}')
         return SetParametersResult(successful=True)
-
 
     node.add_on_set_parameters_callback(on_parameter_event)
     rclpy.spin(node)
@@ -915,8 +1045,6 @@ rcl_lifecycle and rclcpp_lifecycle
 Recording - Split by time
 """""""""""""""""""""""""""""""""""""""""""""""
 
-
-
 Known Issues
 ------------
 
@@ -931,7 +1059,6 @@ As a workaround, CLI commands may be used without a daemon e.g.:
 .. code-block:: console
 
   $ ros2 topic list --no-daemon
-
 
 Issue is tracked by `ros2/ros2cli#637 <https://github.com/ros2/ros2cli/issues/637>`_.
 
@@ -993,5 +1120,5 @@ Timeline before the release
       Release announcement.
         ``rosdistro`` is reopened for Galactic PRs.
 
-.. [1] The ``ros_core`` variant is described in `REP 2001 (ros-core) <https://www.ros.org/reps/rep-2001.html#ros-core>`_.
-.. [2] The ``desktop`` variant is described in `REP 2001 (desktop-variants) <https://www.ros.org/reps/rep-2001.html#desktop-variants>`_.
+.. [1] The ``ros_core`` variant is described in `REP 2001 (ros-core) <https://reps.openrobotics.org/rep-2001/#ros-core>`_.
+.. [2] The ``desktop`` variant is described in `REP 2001 (desktop-variants) <https://reps.openrobotics.org/rep-2001/#desktop-variants>`_.
