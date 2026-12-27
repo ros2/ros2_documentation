@@ -132,7 +132,7 @@ Add the following lines to the top of the standard boilerplate.
    find_package(rviz_common REQUIRED)
 
    set(CMAKE_AUTOMOC ON)
-   qt5_wrap_cpp(MOC_FILES
+   qt6_wrap_cpp(MOC_FILES
      include/rviz_panel_tutorial/demo_panel.hpp
    )
 
@@ -164,7 +164,7 @@ Add the following lines to the top of the standard boilerplate.
 * To generate the proper Qt files, we need to
 
   * Turn ``CMAKE_AUTOMOC`` on.
-  * Wrap the headers by calling ``qt5_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
+  * Wrap the headers by calling ``qt6_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
   * Include the ``MOC_FILES`` in the library alongside our other cpp files.
 
 * A lot of the other code ensures that the plugin portion works.

@@ -194,7 +194,7 @@ Add the following lines to the top of the standard boilerplate.
 * To generate the proper Qt files, we need to
 
   * Turn ``CMAKE_AUTOMOC`` on.
-  * Wrap the headers by calling ``qt5_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
+  * Wrap the headers by calling ``qt6_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
   * Include the ``MOC_FILES`` in the library alongside our other cpp files.
 
 * Note that if you do NOT wrap your header files, you may get an error message when attempting to load the plugin at runtime, along the lines of:
