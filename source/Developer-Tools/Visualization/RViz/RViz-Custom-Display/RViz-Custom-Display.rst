@@ -188,6 +188,7 @@ Add the following lines to the top of the standard boilerplate.
            DESTINATION share/${PROJECT_NAME}
    )
    ament_export_targets(export_rviz_plugin_tutorial)
+   ament_export_dependencies(pluginlib rviz_common rviz_plugin_tutorial_msgs)
    pluginlib_export_plugin_description_file(rviz_common rviz_common_plugins.xml)
 
 
