@@ -32,7 +32,8 @@ System requirements
 -------------------
 The current target Red Hat platforms for {DISTRO_TITLE_FULL} are:
 
-- Tier 2: RHEL 10 64-bit
+- Tier 1: RHEL 10 x64
+- Tier 3: Fedora
 
 As defined in `REP 2000 <https://reps.openrobotics.org/rep-2000/>`_.
 
@@ -88,7 +89,7 @@ Install development tools
      python3-pytest-runner \
      python3-rosdep \
      python3-setuptools \
-     python3-vcstool \
+     python3-vcs2l \
      wget
 
 Build ROS 2
@@ -225,3 +226,10 @@ Uninstall
    .. code-block:: console
 
     $ rm -rf ~/ros2_{DISTRO}
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

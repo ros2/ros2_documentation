@@ -31,6 +31,8 @@ Rolling Ridley (``rolling``)
 
 For more information see `REP-2002 <https://reps.openrobotics.org/rep-2002/>`_
 
+.. _CurrentSupportedPlatforms:
+
 Currently Supported Platforms
 -----------------------------
 
@@ -39,7 +41,7 @@ Rolling Ridley supports the following platforms according to `the platform suppo
 Tier 1 platforms:
 
 * Red Hat Enterprise Linux 10: ``amd64``
-* Ubuntu 24.04 (Noble): ``amd64`` and ``arm64``
+* Ubuntu 26.04 (Resolute): ``amd64`` and ``arm64``
 * Windows 11 (Visual Studio 2022): ``amd64``
 
 Tier 3 platforms:

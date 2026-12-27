@@ -22,7 +22,7 @@ Writing a Lifecycle Node (C++) — tutorial
 
 **Time:** 20 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -707,11 +707,15 @@ Output:
    [lifecycle_talker-1] [INFO] [lc_talker]: Lifecycle publisher is active. Publishing: [Lifecycle HelloWorld #2]
    [lifecycle_listener-2] [INFO] [lc_listener]: data_callback: Lifecycle HelloWorld #2
 
-Related Content
+Related content
 ---------------
 
-* :doc:`Managing node lifecycles - example <Managed-Nodes>`: High-level overview and example of managed nodes in ROS 2.
-* :doc:`Using the Node Interfaces Template Class (C++) <Using-Node-Interfaces-Template-Class>`: How to write functions that accept both standard ``Node`` and ``LifecycleNode`` pointers.
+Related articles:
+
+.. ros-related-articles::
+
+Packages/reference:
+
 * `ROS 2 Design: Node Lifecycle <http://design.ros2.org/articles/node_lifecycle.html>`__: Formal design document defining the ROS 2 lifecycle state machine.
 * `rclcpp_lifecycle API documentation <https://docs.ros.org/en/{DISTRO}/p/rclcpp_lifecycle/>`__: Complete C++ API reference for lifecycle nodes and publishers.
 * `Lifecycle Demo repository <https://github.com/ros2/demos/tree/{REPOS_FILE_BRANCH}/lifecycle>`__: Complete lifecycle demo package in ``ros2/demos``.

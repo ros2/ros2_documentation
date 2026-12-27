@@ -16,7 +16,7 @@ Creating a package — tutorial
 =============================
 
 .. short-description::
-   Packages organise ROS code so it can be built, installed, and shared.
+   Packages organize ROS code so it can be built, installed, and shared.
    This tutorial shows you how to create a CMake or Python package, build it with ``colcon``, and run its executable.
    After following these steps, you will have a working package ready for custom code.
 
@@ -500,7 +500,7 @@ We'll use ``Apache-2.0``:
 Don't forget to save once you're done editing.
 
 Below the license tag, you will see some tag names ending with ``_depend``.
-This is where your ``package.xml`` would list its dependencies on other packages, for colcon to search for.
+This is where your ``package.xml`` would list its dependencies on other packages, for ``rosdep`` to install and ``colcon`` to determine build order.
 ``my_package`` is simple and doesn't have any dependencies, but you will see this space being utilized in upcoming tutorials.
 
 .. tabs::
@@ -565,3 +565,10 @@ Next steps
 
 Next, let's add something meaningful to a package.
 You'll start with a simple publisher/subscriber system, which you can choose to write in either :doc:`C++ <Writing-A-Simple-Cpp-Publisher-And-Subscriber>` or :doc:`Python <Writing-A-Simple-Py-Publisher-And-Subscriber>`.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

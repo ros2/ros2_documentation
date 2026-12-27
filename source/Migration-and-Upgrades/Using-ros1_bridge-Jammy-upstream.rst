@@ -4,7 +4,7 @@
 
 .. meta::
    :contentType: how-to
-   :experience:
+   :experience: beginner, intermediate, expert
    :area: installation, framework
    :distribution: {DISTRO}
    :product: {PRODUCT}
@@ -21,7 +21,7 @@ Using ``ros1_bridge`` with upstream ROS on Ubuntu 22.04 - how-to
    :order: area, contentType, experience
    :labels: area=Area, contentType=Content type, experience=Level
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -100,7 +100,7 @@ Since we aren't using the ROS 2 apt repositories, ``colcon`` must be installed v
      wget
 
    # Install colcon from PyPI, rather than apt packages
-   python3 -m pip install -U colcon-common-extensions vcstool
+   python3 -m pip install -U colcon-common-extensions vcs2l
 
 From here, continue with the :doc:`source install guide <../Get-Started/Installation/Alternatives/Ubuntu-Development-Setup>` to build ROS 2.
 
@@ -125,3 +125,10 @@ Build ``ros1_bridge``
     $ colcon build # Build
 
 After building all of ``ros1_bridge``, the remainder of the `ros1_bridge examples <https://github.com/ros2/ros1_bridge#example-1-run-the-bridge-and-the-example-talker-and-listener>`__ should work with your new installation
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

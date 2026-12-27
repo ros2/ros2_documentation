@@ -21,7 +21,7 @@ Building a Custom RViz Panel - tutorial
    :order: area, contentType, experience
    :labels: area=Area, contentType=Content type, experience=Level
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -157,7 +157,6 @@ Add the following lines to the top of the standard boilerplate.
    install(FILES rviz_common_plugins.xml
            DESTINATION share/${PROJECT_NAME}
    )
-   ament_export_include_directories(include)
    ament_export_targets(export_rviz_panel_tutorial)
    pluginlib_export_plugin_description_file(rviz_common rviz_common_plugins.xml)
 
@@ -374,3 +373,10 @@ The panel will also have an updated icon.
 .. image:: images/RViz3.png
    :target: ../../../../_images/RViz3.png
    :alt: screenshot of the RViz panel with custom icon
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

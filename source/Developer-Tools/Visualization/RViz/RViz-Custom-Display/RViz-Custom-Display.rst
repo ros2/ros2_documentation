@@ -21,7 +21,7 @@ Building a Custom RViz Display - tutorial
    :order: area, contentType, experience
    :labels: area=Area, contentType=Content type, experience=Level
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -187,7 +187,6 @@ Add the following lines to the top of the standard boilerplate.
    install(FILES rviz_common_plugins.xml
            DESTINATION share/${PROJECT_NAME}
    )
-   ament_export_include_directories(include)
    ament_export_targets(export_rviz_plugin_tutorial)
    pluginlib_export_plugin_description_file(rviz_common rviz_common_plugins.xml)
 
@@ -476,3 +475,10 @@ And finally, here's the icon in the standard interface:
 
 
 Note, if you change the plugins name, previous RViz configurations will no longer work.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

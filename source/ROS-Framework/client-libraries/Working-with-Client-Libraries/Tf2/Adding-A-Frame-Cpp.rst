@@ -29,7 +29,7 @@ Adding a frame (C++) — tutorial
 **Time:** 15 minutes
 
 .. contents:: Contents
-   :depth: 3
+   :depth: 2
    :local:
 
 Background
@@ -397,7 +397,7 @@ Now open the file called ``dynamic_frame_tf2_broadcaster.cpp``:
 
     #include "geometry_msgs/msg/transform_stamped.hpp"
     #include "rclcpp/rclcpp.hpp"
-    #include "tf2_ros/transform_broadcaster.h"
+    #include "tf2_ros/transform_broadcaster.hpp"
 
     using namespace std::chrono_literals;
 
@@ -597,3 +597,10 @@ Summary
 
 In this tutorial, you learned about the tf2 transformation tree, its structure, and its features.
 You also learned that it is easiest to think inside a local frame, and learned to add extra fixed and dynamic frames for that local frame.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

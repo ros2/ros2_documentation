@@ -29,7 +29,7 @@ Unlocking the potential of Fast DDS middleware [community-contributed] - tutoria
 
 **Time:** 20 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -447,7 +447,7 @@ You can have a default publisher configuration profile and several topic-specifi
 The only requirement is that all publisher profiles have a different name and that there is only a single default profile.
 The same goes for subscribers.
 
-In order to define a configuration for a specific topic, just name the profile after the the ROS 2 topic name (like ``/sync_topic`` and ``/async_topic`` in the example),
+In order to define a configuration for a specific topic, just name the profile after the ROS 2 topic name (like ``/sync_topic`` and ``/async_topic`` in the example),
 and ``rmw_fastrtps`` will apply this profile to all publishers and subscribers for that topic.
 The default configuration profile is identified by the attribute ``is_default_profile`` set to ``true``, and acts as a fallback profile when there is no other one with a name matching the topic name.
 
@@ -819,3 +819,10 @@ At the same time, the output in the server console has been updated:
     [INFO] [1612977403.805799037] [ping_server]: Ready to serve.
     [INFO] [1612977404.807314904] [ping_server]: Incoming request
     [INFO] [1612977404.836405125] [ping_server]: Sending back response
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

@@ -27,7 +27,7 @@ Understanding security-enabled deployments - tutorial
 
 **Time:** 20 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -131,7 +131,7 @@ To download the Dockerfile proposed for this tutorial, run:
 
 .. code-block:: console
 
-  $ wget https://raw.githubusercontent.com/ros2/ros2_documentation/{DISTRO}/source/Tutorials/Advanced/Security/resources/deployment_gd/Dockerfile
+  $ wget https://raw.githubusercontent.com/ros2/ros2_documentation/{DISTRO}/source/Developer-Tools/Build/Deployment-Guidelines/resources/deployment_gd/Dockerfile
 
 Now, build the docker image with the command:
 
@@ -156,7 +156,7 @@ The compose configuration yaml file can be downloaded with:
 
 .. code-block:: console
 
-  $ wget https://raw.githubusercontent.com/ros2/ros2_documentation/{DISTRO}/source/Tutorials/Advanced/Security/resources/deployment_gd/compose.deployment.yaml
+  $ wget https://raw.githubusercontent.com/ros2/ros2_documentation/{DISTRO}/source/Developer-Tools/Build/Deployment-Guidelines/resources/deployment_gd/compose.deployment.yaml
 
 Running the example
 -------------------
@@ -244,3 +244,10 @@ Note that:
 .. note::
 
   For the sake of simplicity, the same CA is used within this enclave for both identity and permissions.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

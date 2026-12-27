@@ -93,9 +93,18 @@ extensions = [
     'sphinxcontrib.mermaid',
     'sphinxext.opengraph',
     'short_description',
+    'pagefind_config',
+    'pagefind_meta',
     'showmeta',
     'ros_related_articles',
 ]
+
+
+# Pagefind search: CLI options and the facet list live in pagefind.yml.
+# Loading it into a config value makes Sphinx rebuild pages when it changes.
+from pagefind_config import load_pagefind_yml  # noqa: E402
+
+pagefind_search = load_pagefind_yml(os.path.abspath('.'))
 
 # Intersphinx mapping
 
@@ -145,7 +154,7 @@ smv_branch_whitelist = r'^(rolling|lyrical|kilted|jazzy|iron|humble|galactic|fox
 smv_released_pattern = r'^refs/(heads|remotes/[^/]+)/(lyrical|kilted|jazzy|iron|humble|galactic|foxy|eloquent|dashing|crystal).*$'
 smv_remote_whitelist = r'^(origin)$'
 smv_latest_version = 'lyrical'
-smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron']
+smv_eol_versions = ['crystal', 'dashing', 'eloquent', 'foxy', 'galactic', 'iron', 'kilted']
 
 distro_full_names = {
     'crystal': 'Crystal Clemmys',
@@ -205,8 +214,55 @@ html_static_path = ['source/_static']
 html_sourcelink_suffix = ''
 
 # Relative to html_static_path
-html_css_files = ['custom.css', 'adopters.css']
-html_js_files = ['adopters.js', 'related_articles.js']
+html_css_files = ['custom.css', 'adopters.css', 'tables.css']
+html_js_files = [
+    ('vendor/pako.min.js', {'defer': ''}),
+    ('vendor/js-yaml.min.js', {'defer': ''}),
+    'adopters.js',
+    'related_packages.js',
+    'related_articles.js',
+]
+
+# Endpoint the browser tries first for the freshest rosdistro cache data, served
+# from the same origin as the docs. This path is not provided in production yet,
+# so the page falls back to the gzip snapshot bundled into _static at build time.
+# Override with ROS_RELATED_PACKAGES_PROXY_URL, or set that to an empty string to
+# use the bundled snapshot only. See plugins/ros_related_packages.md.
+def _normalize_ros_related_packages_proxy_url(raw: str) -> str:
+    """Return a browser-safe proxy template.
+
+    On Windows, GNU make / MSYS (common even when the terminal is PowerShell) can
+    rewrite `/api/...` into `C:/Program Files/Git/api/...`. Recover the
+    intended path on the same origin when that happens.
+    """
+    value = (raw or '').strip()
+    if not value:
+        return ''
+
+    normalized = value.replace('\\', '/')
+    marker = '/api/rosdistro-cache/'
+    idx = normalized.find(marker)
+    if idx != -1:
+        return normalized[idx:]
+
+    if normalized.startswith('api/rosdistro-cache/'):
+        return '/' + normalized
+
+    return value
+
+
+_DEFAULT_ROS_RELATED_PACKAGES_PROXY_URL = (
+    '/api/rosdistro-cache/{distro}-cache.yaml.gz'
+)
+
+ros_related_packages_proxy_url = _normalize_ros_related_packages_proxy_url(
+    os.environ.get(
+        'ROS_RELATED_PACKAGES_PROXY_URL',
+        _DEFAULT_ROS_RELATED_PACKAGES_PROXY_URL,
+    )
+)
+
+extensions.append('ros_related_packages')
 
 # -- Options for HTMLHelp output ------------------------------------------
 
@@ -234,13 +290,34 @@ class RedirectFrom(Directive):
 
     has_content = True
     template_name = 'layout.html'
-    redirections = {}
+
+    # Redirections are stored on the build environment rather than on this
+    # class so that they survive parallel reads, where each reader process
+    # has its own copy of the class. They are keyed by the docname that was
+    # read, then by the source file declaring them, so that purging a doc
+    # also drops entries that came from snippets it includes.
 
     @classmethod
     def register(cls, app):
         app.connect('html-collect-pages', cls.generate)
+        app.connect('env-purge-doc', cls.purge)
+        app.connect('env-merge-info', cls.merge)
         app.add_directive('redirect-from', cls)
         return app
+
+    @staticmethod
+    def purge(app, env, docname):
+        if hasattr(env, 'redirections'):
+            env.redirections.pop(docname, None)
+
+    @staticmethod
+    def merge(app, env, docnames, other):
+        if not hasattr(env, 'redirections'):
+            env.redirections = {}
+        other_redirections = getattr(other, 'redirections', {})
+        for docname in docnames:
+            if docname in other_redirections:
+                env.redirections[docname] = other_redirections[docname]
 
     @classmethod
     def generate(cls, app):
@@ -255,12 +332,13 @@ class RedirectFrom(Directive):
                 window.location.href = '{url}';
             </script>
         """
-        redirections = {
-            os.path.splitext(os.path.relpath(
-                document_path, app.srcdir
-            ))[0]: redirect_urls
-            for document_path, redirect_urls in cls.redirections.items()
-        }
+        redirections = {}
+        for doc_redirections in getattr(app.env, 'redirections', {}).values():
+            for document_path, redirect_urls in doc_redirections.items():
+                canonical_url = os.path.splitext(os.path.relpath(
+                    document_path, app.srcdir
+                ))[0]
+                redirections.setdefault(canonical_url, set()).update(redirect_urls)
         redirection_conflict = next((
             (canon_1, canon_2, redirs_1.intersection(redirs_2))
             for (canon_1, redirs_1), (canon_2, redirs_2)
@@ -308,10 +386,13 @@ class RedirectFrom(Directive):
                 yield (redirect_url, context, cls.template_name)
 
     def run(self):
+        env = self.state.document.settings.env
+        if not hasattr(env, 'redirections'):
+            env.redirections = {}
         document_path = self.state.document.current_source
-        if document_path not in RedirectFrom.redirections:
-            RedirectFrom.redirections[document_path] = set()
-        RedirectFrom.redirections[document_path].update(self.content)
+        env.redirections.setdefault(env.docname, {}).setdefault(
+            document_path, set()
+        ).update(self.content)
         return []
 
 
@@ -360,6 +441,7 @@ def smv_rewrite_configs(app, config):
             ),
             'DISTRO_ARM_STATUS_SUFFIX': distro_arm_status_suffix.get(distro, 'unv8'),
             'REPOS_FILE_BRANCH' : distro,
+            'PRODUCT': 'ROS 2',
         }
 
 def github_link_rewrite_branch(app, pagename, templatename, context, doctree):

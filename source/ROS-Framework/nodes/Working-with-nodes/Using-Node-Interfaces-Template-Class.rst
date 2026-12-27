@@ -28,7 +28,7 @@ Using the Node Interfaces Template Class (C++) — tutorial
 
 **Time:** 10 minutes
 
-.. contents:: Table of Contents
+.. contents:: Contents
    :depth: 2
    :local:
 
@@ -283,4 +283,6 @@ The function declared above is called once with each node type as an argument.
 Related content
 ---------------
 
-* :doc:`Writing a Lifecycle Node (C++) <Writing-a-Lifecycle-Node>`: Step-by-step tutorial on implementing a lifecycle node, managing states with the CLI, and automating transitions using launch files.
+Related articles:
+
+.. ros-related-articles::

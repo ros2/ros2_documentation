@@ -96,8 +96,8 @@ Open the file using your preferred text editor.
     #include "geometry_msgs/msg/twist.hpp"
     #include "rclcpp/rclcpp.hpp"
     #include "tf2/exceptions.hpp"
-    #include "tf2_ros/transform_listener.h"
-    #include "tf2_ros/buffer.h"
+    #include "tf2_ros/transform_listener.hpp"
+    #include "tf2_ros/buffer.hpp"
     #include "turtlesim_msgs/srv/spawn.hpp"
 
     using namespace std::chrono_literals;
@@ -235,7 +235,7 @@ The ``tf2_ros`` contains a ``TransformListener`` class that makes the task of re
 
 .. code-block:: C++
 
-    #include "tf2_ros/transform_listener.h"
+    #include "tf2_ros/transform_listener.hpp"
 
 Here, we create a ``TransformListener`` object.
 Once the listener is created, it starts receiving tf2 transformations over the wire, and buffers them for up to 10 seconds.
@@ -278,7 +278,7 @@ All this is wrapped in a try-catch block to handle possible exceptions.
 
 The resulting transformation represents the position and orientation of the target turtle relative to ``turtle2``.
 The angle between the turtles is then used to calculate a velocity command to follow the target turtle.
-For more general information about tf2 see also the :doc:`tf2 page in the Concepts section <../../../interfaces/About-Tf2/About-Tf2>`.
+For more general information about tf2 see also the :doc:`About tf2 <../../../interfaces/Working-with-interfaces/About-Tf2/About-Tf2>` page.
 
 1.2 CMakeLists.txt
 ~~~~~~~~~~~~~~~~~~
@@ -444,3 +444,10 @@ Summary
 
 In this tutorial you learned how to use tf2 to get access to frame transformations.
 You also have finished writing your own turtlesim demo that you first tried in :doc:`Introduction to tf2 <../../../interfaces/Working-with-interfaces/Introduction-To-Tf2/Introduction-To-Tf2>` tutorial.
+
+Related content
+---------------
+
+Related articles:
+
+.. ros-related-articles::

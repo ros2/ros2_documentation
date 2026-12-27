@@ -59,14 +59,12 @@ For more information about how to run it and what's happening, see: `lifecycle R
 Related content
 ---------------
 
-Tutorials
-^^^^^^^^^
+Related articles:
 
-* :doc:`Writing a Lifecycle Node (C++) <Writing-a-Lifecycle-Node>`: Step-by-step tutorial on implementing a lifecycle node, managing states with the CLI, and automating transitions using launch files.
+.. ros-related-articles::
 
-Packages and references
-^^^^^^^^^^^^^^^^^^^^^^^
+Packages/reference:
 
-* `rclcpp_lifecycle <https://index.ros.org/p/rclcpp_lifecycle/>`__: Package containing the lifecycle node implementation.
-* `lifecycle_msgs <https://index.ros.org/p/lifecycle_msgs/>`__: Package containing lifecycle message and service definitions.
-* `lifecycle <https://docs.ros.org/en/{DISTRO}/p/lifecycle/>`__: Package containing demos for lifecycle implementation.
+* `rclcpp_lifecycle <https://index.ros.org/p/rclcpp_lifecycle/>`_ (implementation library): Package containing a prototype for lifecycle implementation.
+* `lifecycle_msgs <https://index.ros.org/p/lifecycle_msgs/>`_ (interface definitions): Package containing some lifecycle related message and service definitions.
+* `lifecycle <https://docs.ros.org/en/{DISTRO}/p/lifecycle/>`_: Package containing demos for lifecycle implementation.
