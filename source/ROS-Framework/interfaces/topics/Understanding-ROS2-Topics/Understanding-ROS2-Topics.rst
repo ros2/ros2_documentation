@@ -646,7 +646,8 @@ Why does ``ros2 topic pub`` auto-complete not work on Windows?
 
 How do I publish a ``byte[]`` field with ``ros2 topic pub``?
    Use a YAML sequence with one ``!!binary`` tag per byte.
-   For example, to send the bytes ``0x03`` and ``0x04``, encode them separately in Base64 as ``Aw==`` and ``BA==``.
+   Each tag must encode exactly one byte.
+   Plain integers such as ``[3, 4]`` do not work for ``byte[]``, although they do work for ``uint8[]``.
 
    With ``example_interfaces`` installed, start a subscriber in one terminal:
 
