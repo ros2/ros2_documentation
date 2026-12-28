@@ -30,6 +30,7 @@ Releasing a Package
    Index-Your-Packages
    First-Time-Release
    Subsequent-Releases
+   Check-package-build-status
    Release-Team-Repository
    Release-Track
 
@@ -48,6 +49,8 @@ This will:
 * :doc:`Subsequent Releases <Subsequent-Releases>` - if you are releasing a new version of a package that has already been released
 
 After successfully following the instructions, your package will be released into the ROS ecosystem on the next distro synchronization!
+
+To monitor your package after releasing it, see :doc:`Check package build status on the build farm <Check-package-build-status>`.
 
 Related content
 ---------------
