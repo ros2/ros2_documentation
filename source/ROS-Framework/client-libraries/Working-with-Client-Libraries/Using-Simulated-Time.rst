@@ -38,7 +38,7 @@ For an explanation of how this works, see :doc:`../../About-Time`.
 
 In this tutorial, you write a node that estimates how fast a turtle is moving.
 You test it by playing back a recording at different speeds.
-The turtle in the recording always moves at a speed of 2.0, so any other answer is wrong.
+The turtle in the recording always moves at a speed of 2.0, so the node should report a value close to 2.0 at any playback speed.
 
 Prerequisites
 -------------
@@ -133,12 +133,6 @@ In the ``ros2_ws/src`` directory, create a package:
            }
 
          private:
-           void reset()
-           {
-             last_pose_.reset();
-             distance_ = 0.0;
-           }
-
            void on_pose(const turtlesim_msgs::msg::Pose & msg)
            {
              if (!last_pose_) {
@@ -265,6 +259,12 @@ Both the timer and the time measurement use the same clock, and for now it is a 
 
          self.clock = Clock(clock_type=ClockType.STEADY_TIME)
 
+.. note::
+
+   This node uses the time at which each message arrives, because the turtlesim position message has no timestamp.
+   If your messages have a header, use its timestamp instead, which is more accurate.
+   See :doc:`../../About-Time` for an example.
+
 2.3 Add the executable
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -363,10 +363,12 @@ The node reports a speed close to 2.0, which is correct:
 
 .. code-block:: text
 
-   [INFO] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Speed: 1.98 (measured over 1.00 s)
+   [INFO] [1798655966.589164749] [speed_estimator]: Speed: 1.98 (measured over 1.00 s)
+   [INFO] [1798655967.589044666] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
 
-The first and last lines can differ, because the turtle was not moving for all of that second.
+The values are not exactly 2.0, because some seconds contain one more position message than others.
+The first line can be further off, because it covers less than a second.
+The last line can be too low, because the recording ends partway through that second.
 
 Now play the same recording at twice the speed:
 
@@ -376,8 +378,8 @@ Now play the same recording at twice the speed:
 
 .. code-block:: text
 
-   [INFO] [speed_estimator]: Speed: 4.00 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Speed: 4.00 (measured over 1.00 s)
+   [INFO] [1798655966.623413300] [speed_estimator]: Speed: 4.00 (measured over 1.00 s)
+   [INFO] [1798655967.623402446] [speed_estimator]: Speed: 4.00 (measured over 1.00 s)
 
 The turtle did not move any faster when it was recorded, but the node reports twice the speed.
 Two seconds of recorded movement now arrive in one second of the computer's time.
@@ -422,16 +424,18 @@ Play the recording with the ``--clock`` option, which publishes the recorded tim
 
 .. code-block:: text
 
-   [INFO] [speed_estimator]: Speed: 0.00 (measured over 1798646859.70 s)
-   [INFO] [speed_estimator]: Speed: 2.01 (measured over 0.35 s)
-   [INFO] [speed_estimator]: Speed: 1.98 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
+   [INFO] [1798655965.275898087] [speed_estimator]: Speed: 0.00 (measured over 1798655941.43 s)
+   [INFO] [1798655965.575819891] [speed_estimator]: Speed: 1.97 (measured over 0.60 s)
+   [INFO] [1798655966.075854662] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
+   [INFO] [1798655966.575804696] [speed_estimator]: Speed: 1.98 (measured over 1.00 s)
 
 The speed is now correct, and the lines appear twice per second, because the timer also follows ROS time.
-Try other values for ``--rate``, and restart the node each time.
+Try other values for ``--rate``.
+For now, restart the node before each playback, because time jumps back when the recording starts again.
+You remove this limitation in step 7.
 
 You might see a strange first line like the one above.
-You fix that in step 6.
+You fix that in the next step.
 
 .. note::
 
@@ -440,53 +444,13 @@ You fix that in step 6.
    * Without ``use_sim_time``, ROS time follows the computer's clock, and the node reports 4.0 again.
    * Without ``--clock``, time stays at zero, and the node prints nothing.
 
-5 Pause time
-^^^^^^^^^^^^
+5 Wait for the first time
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Restart the node, and play the recording again:
+The clock reports zero until the first ``/clock`` message arrives.
+If a position arrives before that, the node uses zero as the start time, and the first measurement appears to last for decades.
 
-.. code-block:: console
-
-   $ ros2 bag play turtle_bag --clock
-
-While it is playing, press :kbd:`Space` in the terminal of the bag player to pause, and press it again to continue.
-
-While playback is paused, the node prints nothing.
-ROS time has stopped, so the timer has stopped too.
-When playback continues, the reported speed is still correct, because the pause does not count as elapsed time.
-
-With the steady clock from step 3, the timer would keep running during the pause and report a speed of 0.0.
-
-6 Handle time jumps
-^^^^^^^^^^^^^^^^^^^
-
-Restart the node, and play the recording in a loop:
-
-.. code-block:: console
-
-   $ ros2 bag play turtle_bag --clock --rate 2 --loop
-
-When the recording starts again from the beginning, the node reports nonsense:
-
-.. code-block:: text
-
-   [INFO] [speed_estimator]: Speed: 1.98 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Speed: 1.70 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Speed: -0.37 (measured over -11.45 s)
-   [INFO] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
-
-Time went backwards, but the node still remembers a start time and a position from the end of the recording.
-The same happens when you reset a simulation.
-
-Two changes make the node reliable.
-
-6.1 Wait for the first time
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The strange first line in step 4 has a similar cause.
-The clock reports zero until the first ``/clock`` message arrives, and the node used that zero as a start time.
-
-Ignore positions until the time is known, by replacing the start of the pose callback:
+To ignore positions until the time is known, replace the pose callback:
 
 .. tabs::
 
@@ -503,6 +467,10 @@ Ignore positions until the time is known, by replacing the start of the pose cal
            if (!last_pose_) {
              start_time_ = now;
            } else {
+             distance_ += std::hypot(msg.x - last_pose_->x, msg.y - last_pose_->y);
+           }
+           last_pose_ = msg;
+         }
 
    .. group-tab:: Python
 
@@ -515,15 +483,77 @@ Ignore positions until the time is known, by replacing the start of the pose cal
              if self.last_pose is None:
                  self.start_time = now
              else:
+                 self.distance += math.hypot(
+                     msg.x - self.last_pose.x, msg.y - self.last_pose.y)
+             self.last_pose = msg
 
-6.2 Start again after a jump
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Build the package again.
+When you repeat step 4, the strange first line no longer appears.
 
-Register a callback that clears the stored values when time moves backwards:
+6 Pause time
+^^^^^^^^^^^^
+
+Restart the node:
+
+.. code-block:: console
+
+   $ ros2 run speed_estimator speed_estimator --ros-args -p use_sim_time:=true
+
+Play the recording at normal speed:
+
+.. code-block:: console
+
+   $ ros2 bag play turtle_bag --clock
+
+While it is playing, press :kbd:`Space` in the terminal of the bag player to pause, and press it again to continue.
+
+While playback is paused, the node prints nothing.
+ROS time has stopped, so the timer has stopped too.
+When playback continues, the reported speed is still correct, because the pause does not count as elapsed time.
+
+With the steady clock from step 3, the timer would keep running during the pause and report a speed of 0.0.
+
+7 Handle time jumps
+^^^^^^^^^^^^^^^^^^^
+
+Restart the node:
+
+.. code-block:: console
+
+   $ ros2 run speed_estimator speed_estimator --ros-args -p use_sim_time:=true
+
+Play the recording in a loop:
+
+.. code-block:: console
+
+   $ ros2 bag play turtle_bag --clock --rate 2 --loop
+
+When the recording starts again from the beginning, the node reports nonsense:
+
+.. code-block:: text
+
+   [INFO] [1798655984.487727856] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
+   [INFO] [1798655985.498123737] [speed_estimator]: Speed: -0.25 (measured over -18.55 s)
+   [INFO] [1798655985.998277213] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
+
+Time went backwards, but the node still remembers a start time and a position from the end of the recording.
+The same happens when you reset a simulation.
+
+To fix this, register a callback that clears the stored values when time moves backwards:
 
 .. tabs::
 
    .. group-tab:: C++
+
+      Add this function before ``on_pose``:
+
+      .. code-block:: C++
+
+         void reset()
+         {
+           last_pose_.reset();
+           distance_ = 0.0;
+         }
 
       Add this to the end of the constructor:
 
@@ -576,17 +606,27 @@ Register a callback that clears the stored values when time moves backwards:
              self.get_logger().info('Time jumped, starting again')
              self.reset()
 
-Build the package, restart the node with ``use_sim_time`` set to ``true``, and play the recording in a loop again:
+Build the package again, and restart the node:
+
+.. code-block:: console
+
+   $ ros2 run speed_estimator speed_estimator --ros-args -p use_sim_time:=true
+
+Play the recording in a loop again:
+
+.. code-block:: console
+
+   $ ros2 bag play turtle_bag --clock --rate 2 --loop
 
 .. code-block:: text
 
-   [INFO] [speed_estimator]: Speed: 1.67 (measured over 1.00 s)
-   [INFO] [speed_estimator]: Time jumped, starting again
-   [INFO] [speed_estimator]: Speed: 1.95 (measured over 1.05 s)
-   [INFO] [speed_estimator]: Speed: 2.02 (measured over 0.95 s)
+   [INFO] [1798655984.487569069] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
+   [INFO] [1798655984.972767753] [speed_estimator]: Time jumped, starting again
+   [INFO] [1798655985.498100820] [speed_estimator]: Speed: 1.95 (measured over 1.05 s)
+   [INFO] [1798655985.998005641] [speed_estimator]: Speed: 2.02 (measured over 1.00 s)
 
-The node now starts a new measurement each time the recording starts again, and the negative values are gone.
-The last line before the jump can still be a little low, because the recording ends partway through that second.
+The node now starts a new measurement each time the recording starts again, and the negative value is gone.
+You also no longer need to restart the node before each playback.
 
 Summary
 -------
@@ -596,12 +636,6 @@ You fixed it by taking all of the node's time from its own clock, and by handlin
 
 The same node works on a real robot without changes.
 Leave ``use_sim_time`` at its default value of ``false``, and ROS time follows the computer's clock.
-
-.. note::
-
-   This tutorial uses the time at which each message arrives, because the turtlesim position message has no timestamp.
-   If your messages have a header, use its timestamp instead, which is more accurate.
-   See :doc:`../../About-Time` for an example.
 
 Related content
 ---------------
