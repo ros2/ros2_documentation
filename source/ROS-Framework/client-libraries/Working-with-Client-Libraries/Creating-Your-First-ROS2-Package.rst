@@ -500,7 +500,7 @@ We'll use ``Apache-2.0``:
 Don't forget to save once you're done editing.
 
 Below the license tag, you will see some tag names ending with ``_depend``.
-This is where your ``package.xml`` would list its dependencies on other packages, for colcon to search for.
+This is where your ``package.xml`` would list its dependencies on other packages, for ``rosdep`` to install and ``colcon`` to determine build order.
 ``my_package`` is simple and doesn't have any dependencies, but you will see this space being utilized in upcoming tutorials.
 
 .. tabs::

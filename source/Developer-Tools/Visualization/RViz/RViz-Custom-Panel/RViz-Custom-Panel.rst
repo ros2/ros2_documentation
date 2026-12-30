@@ -157,7 +157,6 @@ Add the following lines to the top of the standard boilerplate.
    install(FILES rviz_common_plugins.xml
            DESTINATION share/${PROJECT_NAME}
    )
-   ament_export_include_directories(include)
    ament_export_targets(export_rviz_panel_tutorial)
    pluginlib_export_plugin_description_file(rviz_common rviz_common_plugins.xml)
 
