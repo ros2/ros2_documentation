@@ -249,6 +249,7 @@ Related content
 Related articles
 ^^^^^^^^^^^^^^^^
 
+* :doc:`client-libraries/Working-with-Client-Libraries/Using-Simulated-Time`
 * :doc:`About-Parameters`
 * :doc:`client-libraries/About-Executors/About-Executors`
 * :doc:`interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data`
