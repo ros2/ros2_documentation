@@ -31,6 +31,7 @@ In this section:
    Working-with-Client-Libraries/Custom-ROS2-Interfaces
    Working-with-Client-Libraries/Using-Parameters-In-A-Class-CPP
    Working-with-Client-Libraries/Using-Parameters-In-A-Class-Python
+   Working-with-Client-Libraries/Using-Simulated-Time
    Working-with-Client-Libraries/Getting-Started-With-Ros2doctor
    Working-with-Client-Libraries/Pluginlib
    Working-with-Client-Libraries/Rosdep
