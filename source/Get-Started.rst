@@ -24,5 +24,6 @@ In this section:
    Get-Started/Installation
    First-Steps
    Get-Started/Configuring-ROS2-Environment
+   Get-Started/Environment-Variables
    Get-Started/Introducing-Turtlesim/Introducing-Turtlesim
    Get-Started/Glossary
