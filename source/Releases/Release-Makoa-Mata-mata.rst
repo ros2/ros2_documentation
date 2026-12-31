@@ -59,3 +59,12 @@ Now each command discovers the graph with its own security enclave, as if ``--no
 ``ros2 daemon start`` still starts the daemon when security is enabled, but prints a warning.
 
 See `ros2/ros2cli#1468 <https://github.com/ros2/ros2cli/pull/1468>`__ for more details.
+
+``rclcpp::Duration::from_seconds`` throws on out-of-range values
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``rclcpp::Duration::from_seconds`` now throws an exception if the value is infinite, NaN, or does not fit in a 64-bit count of nanoseconds (about 292 years).
+Before, the result of the conversion was undefined, and a very large timeout could become negative.
+Code that passes infinity or a very large number to mean "no timeout" needs to be updated.
+
+See `ros2/rclcpp#3532 <https://github.com/ros2/rclcpp/pull/3532>`__ for more details.
