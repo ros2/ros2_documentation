@@ -26,35 +26,61 @@ Troubleshooting communication between nodes - how-to
 Summary
 -------
 
+Start with ``ros2 doctor``.
+It finds the most common causes, and tells you which step of this article to go to.
+If it finds nothing, ``ros2 doctor hello`` shows whether two computers can communicate.
+
 For a message to arrive, two things have to work:
 
 #. **Discovery**: the nodes find each other.
 #. **Data**: the publisher and subscription match, and messages get through.
 
-Check them in that order.
-In the shell where the subscribing node runs, list the nodes without using the daemon:
+The examples use the ``talker`` and ``listener`` nodes from ``demo_nodes_cpp``.
+If they communicate but your nodes don't, the network is fine and the problem is in how your nodes are set up.
+
+Run ros2 doctor
+---------------
+
+While both nodes are running, run this in the shell of the node that doesn't receive messages:
+
+.. code-block:: console
+
+   $ ros2 doctor --exclude-packages --include-warnings
+
+``--exclude-packages`` skips a slow check for package updates, which isn't related to communication.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 55 45
+
+   * - Message
+     - Go to
+   * - ``The ros2 daemon does not know these nodes``
+     - :ref:`Restart the daemon <TroubleshootingDaemon>`
+   * - ``ROS_DOMAIN_ID`` or ``ROS_AUTOMATIC_DISCOVERY_RANGE``
+     - :ref:`Compare the environment <TroubleshootingEnvironment>`
+   * - ``No multicast IP address is found``
+     - :ref:`Check the network <TroubleshootingNetwork>`
+   * - ``Publisher without subscriber`` and ``Subscriber without publisher``
+     - :ref:`Check the topic name <TroubleshootingTopicName>`
+   * - ``Different types found`` or ``Different versions of``
+     - :ref:`Check the message type <TroubleshootingMessageType>`
+   * - ``QoS compatibility error found``
+     - :ref:`Check the QoS settings <TroubleshootingQoS>`
+   * - ``Unable to connect to a Zenoh router``
+     - :ref:`Zenoh <TroubleshootingZenoh>`
+
+If you only see ``Subscriber without publisher``, the publishing node wasn't discovered.
+Go to :ref:`Nodes can't see each other <TroubleshootingDiscovery>`.
+
+If all checks pass, see which nodes can be discovered from this shell:
 
 .. code-block:: console
 
    $ ros2 node list --no-daemon --spin-time 5
 
-.. list-table::
-   :header-rows: 1
-   :widths: 60 40
-
-   * - Result
-     - Go to
-   * - The publishing node is missing
-     - :ref:`Nodes can't see each other <TroubleshootingDiscovery>`
-   * - The node is listed, but not when you leave out ``--no-daemon``
-     - :ref:`Restart the daemon <TroubleshootingDaemon>`
-   * - The node is listed, but no messages arrive
-     - :ref:`Nodes see each other, but no messages arrive <TroubleshootingData>`
-   * - You use ``rmw_zenoh_cpp``
-     - :ref:`Zenoh <TroubleshootingZenoh>`
-
-The examples use the ``talker`` and ``listener`` nodes from ``demo_nodes_cpp``.
-If they communicate but your nodes don't, the network is fine and the problem is in how your nodes are set up.
+* If the other node is missing, go to :ref:`Nodes can't see each other <TroubleshootingDiscovery>`.
+* If the other node is listed, go to :ref:`Nodes see each other, but no messages arrive <TroubleshootingData>`.
 
 .. _TroubleshootingDaemon:
 
@@ -62,10 +88,14 @@ Restart the daemon
 ------------------
 
 ``ros2`` commands get their information from a daemon that runs in the background.
-The daemon keeps the settings of the shell that started it.
-If you have changed an environment variable since then, the daemon can miss nodes that are there.
+The daemon keeps the settings of the shell that started it, so it can miss nodes that are there.
+If the settings have changed, ``ros2`` commands print a warning such as:
 
-Stop it, and the next command starts a new one:
+.. code-block:: text
+
+   Warning: ROS_AUTOMATIC_DISCOVERY_RANGE changed since the ros2 daemon started, so it is not used. Run `ros2 daemon stop` to restart it with the current environment.
+
+Stop the daemon, and the next command starts a new one:
 
 .. code-block:: console
 
@@ -75,6 +105,8 @@ Stop it, and the next command starts a new one:
 
 Nodes can't see each other
 --------------------------
+
+.. _TroubleshootingEnvironment:
 
 1 Compare the environment
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -102,6 +134,8 @@ Variables that aren't listed are unset.
 A node reads these settings when it starts, so restart it after a change.
 Nodes that are started by a service, a container, or another user might not have the settings from your shell.
 
+.. _TroubleshootingNetwork:
+
 2 Check the network
 ^^^^^^^^^^^^^^^^^^^
 
@@ -112,28 +146,39 @@ If the nodes are on different computers, first check that the computers can reac
    $ ping <address_of_the_other_computer>
 
 DDS uses UDP multicast for discovery, and ``ping`` can work when multicast doesn't.
-On one computer, run:
+To test both ROS communication and multicast, run this on both computers at the same time:
 
 .. code-block:: console
 
-   $ ros2 multicast receive
+   $ ros2 doctor hello
 
-On the other computer, run:
+Every second, it prints the messages that it received from the other computer.
+``Subscribed from`` counts messages on a ROS topic, and ``Received from`` counts multicast messages that don't use ROS.
+Look for the name of the other computer:
 
-.. code-block:: console
+.. list-table::
+   :header-rows: 1
+   :widths: 22 22 56
 
-   $ ros2 multicast send
+   * - Subscribed from
+     - Received from
+     - Meaning
+   * - Listed
+     - Listed
+     - The computers can communicate.
+       Compare the environment of your nodes with the shells in which you ran this test.
+   * - Not listed
+     - Listed
+     - The network is fine, but the ROS settings are different.
+       :ref:`Compare the environment <TroubleshootingEnvironment>`.
+   * - Listed
+     - Not listed
+     - Multicast is blocked, but ROS doesn't need it, for example because you set ``ROS_STATIC_PEERS``.
+   * - Not listed
+     - Not listed
+     - Multicast is blocked.
 
-If multicast works, the first computer prints a line such as:
-
-.. code-block:: text
-
-   Received from 192.168.1.20:43751: 'Hello World!'
-
-Repeat the test in the other direction.
-
-If nothing is received, multicast is blocked.
-Common causes are a firewall, a Wi-Fi access point, a VPN, a cloud network, or WSL2.
+Common causes of blocked multicast are a firewall, a Wi-Fi access point, a VPN, a cloud network, or WSL2.
 You can do one of the following:
 
 * Allow multicast and UDP traffic, see :ref:`Installation troubleshooting <linux-troubleshooting>` for the firewall commands on Ubuntu.
@@ -150,6 +195,8 @@ You can do one of the following:
 
 Nodes see each other, but no messages arrive
 --------------------------------------------
+
+.. _TroubleshootingTopicName:
 
 1 Check the topic name
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -175,11 +222,13 @@ Look for a similar name in the list of topics, such as ``/robot1/chatter`` here:
 
 ``ros2 node info <node_name>`` shows the full names that a node uses.
 
+.. _TroubleshootingMessageType:
+
 2 Check the message type
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 A publisher and a subscription only connect if they use the same type.
-There might be no warning if they don't.
+The nodes don't print a warning if they don't, but ``ros2 doctor`` does.
 
 .. code-block:: console
 
@@ -191,6 +240,8 @@ If a topic has more than one type, use ``ros2 topic info --verbose`` to find the
 If the types have the same name, compare the ``Topic type hash`` in that output.
 Different hashes mean that the nodes were built with different versions of the message.
 Rebuild both with the same version.
+
+.. _TroubleshootingQoS:
 
 3 Check the QoS settings
 ^^^^^^^^^^^^^^^^^^^^^^^^
