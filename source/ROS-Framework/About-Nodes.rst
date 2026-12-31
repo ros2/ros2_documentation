@@ -188,6 +188,8 @@ Why might two nodes fail to connect?
    * The QoS settings of a publisher and a subscription are incompatible.
    * A firewall or network configuration blocks discovery or data traffic.
 
+   See :doc:`Troubleshooting communication between nodes <../Developer-Tools/Debugging/Troubleshooting-Communication>` to find the cause.
+
 What is the difference between composable nodes and lifecycle nodes?
    Composable nodes are components that can run together in a single process.
    Lifecycle nodes move through defined states so resources are started and shut down in a controlled order.
