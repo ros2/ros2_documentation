@@ -65,6 +65,6 @@ See `ros2/ros2cli#1468 <https://github.com/ros2/ros2cli/pull/1468>`__ for more d
 
 ``rclcpp::Duration::from_seconds`` now throws an exception if the value is infinite, NaN, or does not fit in a 64-bit count of nanoseconds (about 292 years).
 Before, the result of the conversion was undefined, and a very large timeout could become negative.
-Code that passes infinity or a very large number to mean "no timeout" needs to be updated.
+For example, ``from_seconds(1.0 / rate)`` now throws if ``rate`` is zero.
 
 See `ros2/rclcpp#3532 <https://github.com/ros2/rclcpp/pull/3532>`__ for more details.
