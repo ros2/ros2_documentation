@@ -68,3 +68,14 @@ Before, the result of the conversion was undefined, and a very large timeout cou
 For example, ``from_seconds(1.0 / rate)`` now throws if ``rate`` is zero.
 
 See `ros2/rclcpp#3532 <https://github.com/ros2/rclcpp/pull/3532>`__ for more details.
+
+``null`` in a parameters file unsets the parameter
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A plain ``null``, ``Null``, ``NULL`` or ``~`` as a parameter value in a parameters file now leaves the parameter unset.
+It also clears a value set earlier for the same node name, in the same file or a previous one.
+Before, it was read as the string ``"null"``.
+To set that string, quote it: ``"null"``.
+On the command line, ``-p name:=null`` still sets the string.
+
+See `ros2/rcl#1377 <https://github.com/ros2/rcl/pull/1377>`__ for more details.
