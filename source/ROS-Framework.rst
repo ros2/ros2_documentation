@@ -25,5 +25,6 @@ In this section:
    ROS-Framework/About-Nodes
    ROS-Framework/Interfaces-Topics-Services-Actions
    ROS-Framework/About-Parameters
+   ROS-Framework/About-Time
    ROS-Framework/About-Client-Libraries
    ROS-Framework/About-Middleware

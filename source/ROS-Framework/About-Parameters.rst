@@ -59,6 +59,7 @@ Each parameter consists of the following:
 
 For example, every node has a ``use_sim_time`` parameter with a boolean value.
 It defaults to ``false``, but can be set to ``true`` when running in simulation.
+To learn what it does, see :doc:`About-Time`.
 
 Setting and changing parameters
 -------------------------------
