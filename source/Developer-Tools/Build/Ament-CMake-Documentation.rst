@@ -205,6 +205,8 @@ As an example, suppose we want to link ``my_library`` against the linear algebra
     find_package(Eigen3 REQUIRED)
     target_link_libraries(my_library PUBLIC Eigen3::Eigen)
 
+If your package still uses ``ament_target_dependencies()``, see :doc:`Replacing ament_target_dependencies <Migrating-from-ament-target-dependencies>`.
+
 Installing
 ^^^^^^^^^^
 
