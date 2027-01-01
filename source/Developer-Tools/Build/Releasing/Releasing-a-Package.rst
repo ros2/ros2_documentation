@@ -30,6 +30,7 @@ Releasing a Package
    Index-Your-Packages
    First-Time-Release
    Subsequent-Releases
+   After-Releasing-a-Package
    Release-Team-Repository
    Release-Track
 
@@ -48,6 +49,7 @@ This will:
 * :doc:`Subsequent Releases <Subsequent-Releases>` - if you are releasing a new version of a package that has already been released
 
 After successfully following the instructions, your package will be released into the ROS ecosystem on the next distro synchronization!
+For the steps in between, see :doc:`What happens after you release a package <After-Releasing-a-Package>`.
 
 Related content
 ---------------

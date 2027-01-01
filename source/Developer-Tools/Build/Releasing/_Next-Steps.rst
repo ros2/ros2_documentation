@@ -2,9 +2,8 @@
 
     How-To-Guides/Releasing/_Next-Steps
 
-Once your pull request has been submitted, usually within one or two days, one of the maintainers of rosdistro will review and merge your Pull Request.
-If your package build is successful, in 24-48 hours your packages will become available in the **ros-testing** repository, where you can :doc:`test your pre-release binaries <../../Debugging/Testing/Testing>`.
+A maintainer of rosdistro usually reviews and merges your pull request within one or two days.
+The build farm then builds your packages and makes them available in the **ros-testing** repository, where you can :doc:`test your pre-release binaries <../../Debugging/Testing/Testing>`.
 
-Approximately every two to four weeks, the distribution's release manager manually synchronizes the contents of ros-testing into the main ROS repository.
-This is when your packages actually become available to the rest of the ROS community.
-To get updates on when the next synchronization (sync) is coming, subscribe to the `Packaging and Release Management Category on Open Robotics Discourse <https://discourse.openrobotics.org/c/ros/release/16>`_.
+Your packages become available to everyone at the next sync of the distribution, which happens about once a month.
+For the details, and to see where your package is, see :doc:`What happens after you release a package <After-Releasing-a-Package>`.
