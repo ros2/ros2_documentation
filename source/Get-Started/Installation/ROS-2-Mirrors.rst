@@ -93,7 +93,7 @@ South America and Africa
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 There are currently no officially verified ROS 2 mirrors for these regions.
-If you are hosting a mirror in South America or Africa and would like it listed here, please see the **Hosting a Mirror** section below.
+If you are hosting a mirror in South America or Africa and would like it listed here, please see the **Setting up a Mirror** section below.
 
 Creating a mirror
 -----------------
@@ -103,12 +103,13 @@ If you are maintaining a mirror please join the Mirrors category on discourse.op
 Using a Mirror
 ^^^^^^^^^^^^^^
 
-To use a mirror, replace ``packages.ros.org`` with the mirror URL in your ``ros2-latest.list`` file:
+To use a mirror, configure the mirror URL as the preferred source in APT:
 
 .. code-block:: bash
 
    # Example for TUNA mirror
-   sudo sed -i 's|http://packages.ros.org/ros2/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu|g' /etc/apt/sources.list.d/ros2-latest.list
+   echo -e "Types: deb deb-src\nSuites: $(lsb_release -cs)\nComponents: main\nSigned-By: /usr/share/keyrings/ros2-archive-keyring.gpg\nURIs: https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu" | sudo tee /etc/apt/sources.list.d/ros2-mirror.sources
+   echo -e "Package: *\nPin: origin \"packages.ros.org\"\nPin-Priority: 499" | sudo tee /etc/apt/preferences.d/ros-prefer-mirrors
    sudo apt update
 
 Setting up a Mirror
