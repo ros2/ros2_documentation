@@ -837,3 +837,15 @@ Use the ``Trace`` action with ``dual_session=True`` to start the initialization 
 Then use the trace commands with ``--dual-session`` option to take a snapshot of the initialization session and start the runtime session.
 
 See `ros2/ros2_tracing#191 <https://github.com/ros2/ros2_tracing/pull/191>`_ and `ros2/ros2_tracing#196 <https://github.com/ros2/ros2_tracing/pull/196>`_ for more info.
+
+Removed features
+----------------
+
+``ament_target_dependencies`` was removed
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The CMake macro ``ament_target_dependencies()``, deprecated in Kilted, no longer exists.
+Packages that still use it fail to build with ``Unknown CMake command "ament_target_dependencies"``.
+Use ``target_link_libraries()`` instead, see :doc:`Replacing ament_target_dependencies <../Developer-Tools/Build/Migrating-from-ament-target-dependencies>`.
+
+See `ament/ament_cmake#614 <https://github.com/ament/ament_cmake/pull/614>`_ for more info.
