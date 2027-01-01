@@ -124,6 +124,25 @@ Now you can build your workspace and run your python node that depends on packag
     $ source /opt/ros/{DISTRO}/setup.bash # Source {DISTRO_TITLE} and build
     $ colcon build
 
+Running nodes with the virtual environment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sourcing the ROS 2 setup file puts the ROS 2 Python packages on ``PYTHONPATH``, but it does not include the packages installed in the virtual environment.
+A node that starts without the virtual environment, for example from a launch file started in another terminal, therefore cannot import those packages.
+
+Add the virtual environment's ``site-packages`` directory to ``PYTHONPATH`` so that the interpreter that runs the node can import them.
+The directory name depends on the Python version that created the environment, so ask the environment's interpreter for it instead of hard-coding it:
+
+.. code-block:: console
+
+    $ source /opt/ros/{DISTRO}/setup.bash
+    $ VENV="$HOME/colcon_venv/venv"
+    $ export PYTHONPATH="$PYTHONPATH:$("$VENV/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+
+Activating the virtual environment before starting the node does not replace this step.
+``colcon build`` writes the shebang of the interpreter that runs it into the package entry points, which is the system interpreter when ``colcon`` is installed outside the environment.
+Activation only changes ``PATH``, so those entry points keep using the system interpreter and still need the ``PYTHONPATH`` entry above.
+
 .. note::
 
     If you want to release your package using Bloom, you should add the packages you require to ``rosdep``, see the `rosdep key contribution guide`_.
