@@ -97,6 +97,11 @@ Go to the folder where you unzipped the ROS 2 prereleased binaries and install t
    $ cd C:\dev\{DISTRO}
    $ pixi install
 
+.. note::
+
+   Qt is installed automatically as part of the pixi environment.
+   There is no need to download or install Qt separately.
+
 Run preinstall installation script
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
