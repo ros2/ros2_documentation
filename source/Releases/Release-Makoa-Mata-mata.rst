@@ -49,3 +49,25 @@ Removed RMW for Fast DDS with dynamic typesupport
 Package ``rmw_fastrtps_dynamic_cpp`` has been removed.
 This means that users will no longer be able to select ``RMW_IMPLEMENTATION=rmw_fastrtps_dynamic_cpp``.
 Users are encouraged to use ``RMW_IMPLEMENTATION=rmw_fastrtps_cpp`` instead.
+<<<<<<< HEAD
+=======
+
+``ros2`` commands do not use the daemon when security is enabled
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When ``ROS_SECURITY_ENABLE`` is ``true``, ``ros2`` commands such as ``ros2 node list`` and ``ros2 topic list`` no longer start or use the ROS 2 daemon.
+Before, the first such command started a daemon that kept the security enclave of the shell, and the daemon answered graph queries from any local process, including processes without security credentials.
+Now each command discovers the graph with its own security enclave, as if ``--no-daemon`` were given, so use ``--spin-time`` to allow enough time for discovery in a secured network.
+``ros2 daemon start`` still starts the daemon when security is enabled, but prints a warning.
+
+See `ros2/ros2cli#1468 <https://github.com/ros2/ros2cli/pull/1468>`__ for more details.
+
+``rclcpp::Duration::from_seconds`` throws on out-of-range values
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``rclcpp::Duration::from_seconds`` now throws an exception if the value is infinite, NaN, or does not fit in a 64-bit count of nanoseconds (about 292 years).
+Before, the result of the conversion was undefined, and a very large timeout could become negative.
+For example, ``from_seconds(1.0 / rate)`` now throws if ``rate`` is zero.
+
+See `ros2/rclcpp#3532 <https://github.com/ros2/rclcpp/pull/3532>`__ for more details.
+>>>>>>> fad1248 (Add Makoa release note for rclcpp::Duration::from_seconds (#7648))
