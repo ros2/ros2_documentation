@@ -122,7 +122,7 @@ For each of the environment settings, note that this is a process-wide setting, 
   If set to an invalid value (non-integer, negative, or trailing characters), initialization will fail with an error.
 * ``ROS_LOG_DIR`` - Control the logging directory that is used for writing logging messages to disk (if that is enabled).
   If non-empty, use the exact directory as specified in this variable.
-  If empty, use the contents of the ``ROS_HOME`` environment variable to construct a path of the form ``$ROS_HOME/.log``.
+  If empty, use the contents of the ``ROS_HOME`` environment variable to construct a path of the form ``$ROS_HOME/log``.
   In all cases, the ``~`` character is expanded to the user's HOME directory.
 * ``ROS_HOME`` - Control the home directory that is used for various ROS files, including logging and config files.
   In the context of logging, this variable is used to construct a path to a directory for log files.

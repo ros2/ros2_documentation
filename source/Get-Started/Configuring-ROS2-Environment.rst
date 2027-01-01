@@ -277,6 +277,7 @@ To limit discovery to the local machine, set the variable to ``LOCALHOST``:
         $ setx ROS_AUTOMATIC_DISCOVERY_RANGE LOCALHOST
 
 For other values and more advanced discovery options, see :ref:`Improved Dynamic Discovery <ImprovedDynamicDiscovery>`.
+For all other environment variables, see :doc:`Environment variables <Environment-Variables>`.
 
 4 Verify your environment configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
