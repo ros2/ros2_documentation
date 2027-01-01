@@ -63,7 +63,8 @@ The build farm
 After the merge, the `build farm <https://build.ros2.org/>`__ builds your packages.
 It also builds the packages that depend on them again.
 
-If a build fails, the maintainers listed in ``package.xml`` get an email.
+If an Ubuntu build fails, the maintainers listed in ``package.xml`` get an email.
+There are no emails for RHEL and Fedora builds, so check the `status page <See where your package is_>`_ for those.
 To fix a failed build, release a new version.
 
 The testing repository
