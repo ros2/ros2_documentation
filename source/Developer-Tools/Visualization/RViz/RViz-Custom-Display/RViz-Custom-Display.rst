@@ -188,13 +188,14 @@ Add the following lines to the top of the standard boilerplate.
            DESTINATION share/${PROJECT_NAME}
    )
    ament_export_targets(export_rviz_plugin_tutorial)
+   ament_export_dependencies(pluginlib rviz_common rviz_plugin_tutorial_msgs)
    pluginlib_export_plugin_description_file(rviz_common rviz_common_plugins.xml)
 
 
 * To generate the proper Qt files, we need to
 
   * Turn ``CMAKE_AUTOMOC`` on.
-  * Wrap the headers by calling ``qt5_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
+  * Wrap the headers by calling ``qt6_wrap_cpp`` with each header that has ``Q_OBJECT`` in it.
   * Include the ``MOC_FILES`` in the library alongside our other cpp files.
 
 * Note that if you do NOT wrap your header files, you may get an error message when attempting to load the plugin at runtime, along the lines of:
