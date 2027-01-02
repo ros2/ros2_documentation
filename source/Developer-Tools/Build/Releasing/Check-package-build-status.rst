@@ -126,7 +126,7 @@ Humble release jobs run package tests.
 Release jobs for Jazzy and later distributions do not.
 For package test results on Jazzy and later, use the corresponding development job, or a pull request job where configured.
 
-Development jobs build and test packages from source repositories.
+Development jobs run only on Ubuntu AMD64, so there is no development job for ARM64, RHEL, or Fedora.
 A source repository may contain several ROS packages, so the development job name may use a repository name instead of an individual package name.
 
 Pull request jobs validate proposed changes where configured.
