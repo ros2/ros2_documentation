@@ -140,19 +140,19 @@ and add the following lines after the ``find_package(pluginlib REQUIRED)`` comma
       DESTINATION share/${PROJECT_NAME}/cmake
     )
 
-And add this commands before the ``ament_package`` command:
+And add these commands before the ``ament_package`` command:
 
 .. code-block:: cmake
 
-    # Export old-style CMake variables
-    ament_export_include_directories(
-      include
-    )
-
-    # Export modern CMake targets
+    # Export modern CMake targets and dependencies
     ament_export_targets(
       export_${PROJECT_NAME}
     )
+    ament_export_dependencies(
+      pluginlib
+    )
+
+``ament_export_targets`` exports the ``polygon_base::polygon_base`` target (including its installed header path, ``include/${PROJECT_NAME}``), and ``ament_export_dependencies`` ensures downstream packages that link against ``polygon_base::polygon_base`` also find its ``pluginlib::pluginlib`` dependency.
 
 We will return to this package later to write our test node.
 
