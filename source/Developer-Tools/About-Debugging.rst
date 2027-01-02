@@ -19,6 +19,7 @@ Debugging
 .. toctree::
    :hidden:
 
+   Debugging/Troubleshooting-Communication
    Debugging/Debugging-Tf2-Problems/Debugging-Tf2-Problems
    Debugging/ROS-2-IDEs
    Debugging/Getting-Backtraces-in-ROS-2
