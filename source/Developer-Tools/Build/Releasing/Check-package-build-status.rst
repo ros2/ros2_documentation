@@ -33,10 +33,12 @@ A package can list multiple maintainers, for example:
    <maintainer email="first@example.com">First Maintainer</maintainer>
    <maintainer email="second@example.com">Second Maintainer</maintainer>
 
-Each distinct maintainer email address is included in the recipient list when maintainer notifications are enabled.
+When enabled, maintainer email notifications are sent for Ubuntu release builds and development jobs.
+The notifications use the distinct email addresses listed in the latest released package metadata.
+Maintainers do not receive these email notifications for RHEL or Fedora release builds.
 
 Keep these addresses up to date and include changes in a subsequent package release.
-Notification settings can differ between build targets, so maintainers should also consult the package status pages.
+Because notification coverage differs between build targets, maintainers should also monitor the package status pages, particularly for RHEL and Fedora.
 
 Find your package
 -----------------
@@ -67,6 +69,9 @@ For example, ROS 2 Jazzy provides these status pages:
    * - Ubuntu Noble ARM64
      - ``unv8``
      - `Jazzy ARM64 status page <https://repo.ros2.org/status_page/ros_jazzy_unv8.html>`_
+   * - RHEL
+     - ``rhel``
+     - `Jazzy RHEL status page <https://repo.ros2.org/status_page/ros_jazzy_rhel.html>`_
 
 In the ARM64 example, ``u`` represents Ubuntu, ``n`` represents Noble, and ``v8`` represents ARM64.
 Other identifiers include ``j`` for Jammy and ``64`` for AMD64.
@@ -83,7 +88,7 @@ For example, to investigate ``rclcpp`` on ROS 2 Jazzy for Ubuntu Noble AMD64:
 #. Use your browser's search function to find the row named ``rclcpp``.
 #. Check the ``Repo`` column to identify the associated repository.
 #. Locate the ``Nsource`` and ``N64`` columns for source and AMD64 binary packages.
-#. Locate the corresponding release job in Jenkins using the job naming conventions described below.
+#. Click the ``B`` entry in the relevant column to open the corresponding Jenkins release job.
 #. Select the relevant completed build and inspect its result.
 
 On the ARM64 status page, the corresponding binary column is ``Nv8``.
@@ -111,43 +116,27 @@ The information you need determines which type of job to inspect.
 
    flowchart TD
       A["Open the package status page"] --> B["Find the package and repository"]
-      B --> C["Find the release job"]
+      B --> C["Click B to open the release job"]
       B --> D["Find the development or pull request job"]
       C --> E["Inspect the build result and console output"]
       D --> F["Inspect the test results and console output"]
 
 Release jobs generate source and binary packages.
-Whether tests run during a release build depends on its configuration.
+Release jobs for Jazzy do not run package tests.
+Humble release jobs still run package tests.
+For package test results on Jazzy, use the corresponding development job, or a pull request job where configured.
 
 Development jobs build and test packages from source repositories.
 A source repository may contain several ROS packages, so the development job name may use a repository name instead of an individual package name.
 
 Pull request jobs validate proposed changes where configured.
 
-Jenkins job names encode their purpose and target platform.
-The following patterns can help locate the relevant job:
-
-.. list-table::
-   :header-rows: 1
-
-   * - Job type
-     - Naming pattern
-   * - Source release
-     - ``<distro>src_<platform-code>__<package>__<platform>__source``
-   * - Binary release
-     - ``<distro>bin_<platform-code>__<package>__<platform>__binary``
-   * - Development
-     - ``<distro>dev__<repository>__<platform>``
-   * - Pull request
-     - ``<distro>pr__<repository>__<platform>``
+For development and pull request jobs, see the Jenkins job naming conventions in :doc:`Build farms <../../../The-ROS2-Project/Contributing/Contributing-to-code/Build-Farms>`.
 
 Use the repository name from the status page when looking for a development or pull request job.
 
-The platform code in a Jenkins job name is not necessarily the target identifier used in the status page URL.
+For example, the following development job is available for ``rclcpp`` on Jazzy for Ubuntu Noble AMD64:
 
-For example, the following jobs are available for ``rclcpp`` on Jazzy for Ubuntu Noble AMD64:
-
-* Binary release: `Jbin_uN64__rclcpp__ubuntu_noble_amd64__binary <https://build.ros2.org/job/Jbin_uN64__rclcpp__ubuntu_noble_amd64__binary/>`_.
 * Development: `Jdev__rclcpp__ubuntu_noble_amd64 <https://build.ros2.org/job/Jdev__rclcpp__ubuntu_noble_amd64/>`_.
 
 
