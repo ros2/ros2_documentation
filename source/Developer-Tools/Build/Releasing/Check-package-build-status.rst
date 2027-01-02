@@ -122,9 +122,9 @@ The information you need determines which type of job to inspect.
       D --> F["Inspect the test results and console output"]
 
 Release jobs generate source and binary packages.
-Release jobs for Jazzy do not run package tests.
-Humble release jobs still run package tests.
-For package test results on Jazzy, use the corresponding development job, or a pull request job where configured.
+Humble release jobs run package tests.
+Release jobs for Jazzy and later distributions do not.
+For package test results on Jazzy and later, use the corresponding development job, or a pull request job where configured.
 
 Development jobs build and test packages from source repositories.
 A source repository may contain several ROS packages, so the development job name may use a repository name instead of an individual package name.
