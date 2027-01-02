@@ -36,6 +36,7 @@ A common use case is nodes that control hardware, where devices such as cameras,
 
 Using lifecycle nodes helps ensure hardware is only initialised when it is ready, and is safely released during shutdown or error recovery.
 The following packages enable you to implement these managed nodes: `rclcpp_lifecycle <https://index.ros.org/p/rclcpp_lifecycle/>`__ (implementation library) and `lifecycle_msgs <https://index.ros.org/p/lifecycle_msgs/>`__ (interface definitions).
+For a step-by-step tutorial on implementing a lifecycle node in C++, see :doc:`Writing a Lifecycle Node (C++) <Writing-a-Lifecycle-Node>`.
 
 Prerequisites
 -------------

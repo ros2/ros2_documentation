@@ -261,6 +261,7 @@ Then, it retrieves and prints the node name.
 Next, we create a ``rclcpp::Node`` as well as a ``rclcpp_lifecycle::LifecycleNode`` class.
 The ``rclcpp_lifecycle::LifecycleNode`` class often includes functions for the state transitions  ``Unconfigured``, ``Inactive``, ``Active``, and ``Finalized``.
 However, they are not included for demonstration purposes.
+To learn how to implement these state transitions and manage lifecycle callbacks, see :doc:`Writing a Lifecycle Node (C++) <Writing-a-Lifecycle-Node>`.
 
 .. code-block:: c++
 

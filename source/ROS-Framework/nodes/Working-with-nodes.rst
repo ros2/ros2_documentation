@@ -28,6 +28,7 @@ In this section:
    Working-with-nodes/Composition
    Working-with-nodes/Using-Node-Interfaces-Template-Class
    Working-with-nodes/Using-Sub-Nodes
+   Working-with-nodes/Writing-a-Lifecycle-Node
    Working-with-nodes/Managed-Nodes
    Working-with-nodes/intra-process/Intra-Process-Communication
    Working-with-nodes/Using-callback-groups
